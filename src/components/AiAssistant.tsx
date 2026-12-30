@@ -110,17 +110,14 @@ export function AiAssistant() {
         },
       ]);
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : 'The AI assistant is temporarily unavailable. Please try again.';
+      const msg = err instanceof Error ? err.message : 'AI request failed';
       const local = localAssistantReply(prompt);
       setMessages((prev) => [
         ...prev,
         {
           id: Date.now() + 1,
           role: 'assistant',
-          text: local.reply + '\n\nAI service is temporarily unavailable; showing built-in help instead.',
+          text: local.reply + '\n\nAI is temporarily unavailable right now; built-in help is active. ' + msg,
           toolSlug: local.toolSlug,
           isError: false,
         },
@@ -139,7 +136,7 @@ export function AiAssistant() {
           aria-label="Open AI Assistant"
           className="assistant-fab fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-primary text-white shadow-[var(--shadow-fab)] hover:bg-primary-hover sm:bottom-5 sm:right-5 sm:w-auto sm:px-5 dark:bg-primary-dark dark:text-on-primary-dark dark:hover:bg-primary-hover-dark"
         >
-          <span className="material-symbols-outlined text-[22px]">auto_awesome</span>
+          <img src="/icon.svg" alt="" className="h-7 w-7 rounded-lg object-contain" />
           <span className="hidden text-sm font-semibold sm:inline">AI Assistant</span>
         </button>
       )}
@@ -164,7 +161,7 @@ export function AiAssistant() {
                 </span>
                 <div>
                   <h2 className="text-sm font-semibold text-ink dark:text-ink-dark">AI Assistant</h2>
-                  <p className="text-xs text-muted dark:text-muted-dark">Find the right tool fast</p>
+                  <p className="text-xs text-muted dark:text-muted-dark">Cloud-powered help for every tool</p>
                 </div>
               </div>
               <button
