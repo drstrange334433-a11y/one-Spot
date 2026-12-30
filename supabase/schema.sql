@@ -318,3 +318,12 @@ grant execute on function public.increment_usage(text,text) to anon,authenticate
 grant execute on function public.increment_tool_run(text) to anon,authenticated;
 grant execute on function public.has_any_admin() to anon,authenticated;
 grant execute on function public.get_public_image_info(uuid) to anon,authenticated;
+
+-- Public runtime configuration and blocked-domain checks.
+drop policy if exists "Public reads site settings" on public.site_settings;
+create policy "Public reads site settings" on public.site_settings
+  for select to anon, authenticated using (true);
+
+drop policy if exists "Public reads blocked domains" on public.blocked_domains;
+create policy "Public reads blocked domains" on public.blocked_domains
+  for select to anon, authenticated using (true);
