@@ -94,9 +94,36 @@ export function LinkShortenerPage() {
               required
               value={targetUrl}
               onChange={(e) => setTargetUrl(e.target.value)}
-              placeholder="https://example.com/articles/long-page-url"
+              placeholder="Paste any long URL (up to 8,192 characters)"
               className="h-12 w-full rounded-xl border border-line bg-surface px-4 text-sm text-ink placeholder:text-muted focus:border-primary dark:border-line-dark dark:bg-bg-dark dark:text-ink-dark dark:placeholder:text-muted-dark"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="shorten-alias"
+              className="mb-1.5 block text-sm font-medium text-ink dark:text-ink-dark"
+            >
+              Customize your short link (optional)
+            </label>
+            <div className="flex overflow-hidden rounded-xl border border-line bg-surface dark:border-line-dark dark:bg-bg-dark">
+              <span className="flex shrink-0 items-center border-r border-line bg-surface-subtle px-3 text-xs text-muted dark:border-line-dark dark:bg-surface-subtle-dark dark:text-muted-dark">
+                {window.location.host}/
+              </span>
+              <input
+                id="shorten-alias"
+                type="text"
+                value={alias}
+                onChange={(e) => setAlias(e.target.value.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32))}
+                placeholder="my-custom-link"
+                maxLength={32}
+                autoComplete="off"
+                className="h-11 min-w-0 flex-1 bg-transparent px-3.5 text-sm text-ink placeholder:text-muted focus:outline-none dark:text-ink-dark"
+              />
+            </div>
+            <p className="mt-1 text-xs text-muted dark:text-muted-dark">
+              Leave blank for an automatic short link. Or choose 3–32 letters, numbers, hyphens, or underscores.
+            </p>
           </div>
 
           <div>
@@ -109,37 +136,12 @@ export function LinkShortenerPage() {
               <span className="material-symbols-outlined text-[18px]">
                 {showOptions ? 'expand_less' : 'tune'}
               </span>
-              {showOptions ? 'Hide optional settings' : 'Custom alias, password, or expiry'}
+              {showOptions ? 'Hide password and expiry settings' : 'Password protection or expiry'}
             </button>
           </div>
 
           {showOptions && (
             <div className="animate-surface-enter space-y-4 rounded-xl border border-line bg-surface-subtle/60 p-4 dark:border-line-dark dark:bg-surface-subtle-dark/60">
-              <div>
-                <label
-                  htmlFor="shorten-alias"
-                  className="mb-1.5 block text-sm font-medium text-ink dark:text-ink-dark"
-                >
-                  Custom alias (optional)
-                </label>
-                <div className="flex overflow-hidden rounded-xl border border-line bg-surface dark:border-line-dark dark:bg-bg-dark">
-                  <span className="hidden items-center border-r border-line bg-surface-subtle px-3 text-xs text-muted sm:inline-flex dark:border-line-dark dark:bg-surface-subtle-dark dark:text-muted-dark">
-                    {window.location.host}/
-                  </span>
-                  <input
-                    id="shorten-alias"
-                    type="text"
-                    value={alias}
-                    onChange={(e) => setAlias(e.target.value)}
-                    placeholder="my-launch"
-                    className="h-11 flex-1 bg-transparent px-3.5 text-sm text-ink placeholder:text-muted focus:outline-none dark:text-ink-dark"
-                  />
-                </div>
-                <p className="mt-1 text-xs text-muted dark:text-muted-dark">
-                  3–32 characters using letters, numbers, hyphens, or underscores.
-                </p>
-              </div>
-
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
