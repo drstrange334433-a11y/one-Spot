@@ -319,12 +319,12 @@ export function AiTextPage({ mode }: { mode: AiTextMode }) {
             {error ? (
               <div role="alert" className="space-y-2 text-danger dark:text-red-300">
                 <p className="font-semibold">
-                  {errorCode === 'daily_limit_reached'
+                  {['daily_limit_reached', 'ai_quota_exceeded'].includes(errorCode)
                     ? 'Daily AI limit reached'
                     : 'AI service unavailable'}
                 </p>
                 <p className="text-xs leading-relaxed">{error}</p>
-                {errorCode === 'daily_limit_reached' && !user && (
+                {['daily_limit_reached', 'ai_quota_exceeded'].includes(errorCode) && !user && (
                   <Link
                     to="/login?mode=signup"
                     className="mt-2 inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-white dark:bg-primary-dark dark:text-on-primary-dark"
