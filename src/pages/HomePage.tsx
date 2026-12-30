@@ -23,8 +23,8 @@ export function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* Hero */}
-      <section className="hero-glow mx-auto max-w-4xl rounded-[2rem] px-3 py-8 text-center sm:px-8 sm:py-12">
-        <img src="/logo.svg" alt="OneSpot Tools logo" className="mx-auto mb-4 h-28 w-28 object-contain sm:h-32 sm:w-32" />
+      <section className="hero-glow mx-auto max-w-4xl rounded-[2rem] border border-white/70 bg-white/45 px-3 py-8 text-center shadow-[0_24px_80px_rgba(32,93,190,.10)] backdrop-blur-sm sm:px-8 sm:py-12 dark:border-white/10 dark:bg-slate-900/25">
+        <img src="/logo.svg" alt="OneSpot Tools logo" className="brand-logo mx-auto mb-5 h-16 w-60 object-contain sm:h-20 sm:w-72" />
         <h1 className="text-balance text-[36px] font-bold leading-[1.12] tracking-tight text-ink sm:text-[48px] dark:text-ink-dark">
           Every everyday tool,{' '}
           <span className="brand-gradient sm:whitespace-nowrap">
