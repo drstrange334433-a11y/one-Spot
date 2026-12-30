@@ -334,3 +334,22 @@ create index if not exists idx_hosted_images_user_created on public.hosted_image
 drop policy if exists "No direct usage bucket access" on public.usage_buckets;
 create policy "No direct usage bucket access" on public.usage_buckets
   for all to anon, authenticated using (false) with check (false);
+
+-- Replace broad duplicate policies with scoped public read and admin-only writes.
+drop policy if exists "Public reads site settings" on public.site_settings;
+drop policy if exists settings_public_read on public.site_settings;
+create policy settings_public_read on public.site_settings
+  for select to anon, authenticated
+  using (key = any (array['announcement_banner','allow_anonymous_short_links','ai_daily_limit_anon','ai_daily_limit_user']));
+
+drop policy if exists "Public reads blocked domains" on public.blocked_domains;
+drop policy if exists blocked_domains_admin_all on public.blocked_domains;
+create policy blocked_domains_public_select on public.blocked_domains
+  for select to anon, authenticated using (true);
+create policy blocked_domains_admin_insert on public.blocked_domains
+  for insert to authenticated with check (public.is_admin((select auth.uid())));
+create policy blocked_domains_admin_update on public.blocked_domains
+  for update to authenticated using (public.is_admin((select auth.uid())))
+  with check (public.is_admin((select auth.uid())));
+create policy blocked_domains_admin_delete on public.blocked_domains
+  for delete to authenticated using (public.is_admin((select auth.uid())));
