@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <img src="/icon.svg" alt="" className="h-9 w-9" />
+              <img src="/icon.svg" alt="" className="footer-brand-mark h-9 w-9 object-contain" />
               <span className="text-base font-bold text-ink dark:text-ink-dark">OneSpot Tools</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted dark:text-muted-dark">
