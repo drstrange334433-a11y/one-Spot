@@ -36,7 +36,7 @@ export function SocialLinkPage() {
   const shorten = () => {
     setError('');
     try {
-      const target = buildDestination(platform, username);
+      const target = buildSocialProfileUrl(platform, username);
       navigate(`/tools/link-shortener?target=${encodeURIComponent(target)}&alias=${encodeURIComponent(alias.trim())}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Enter a valid profile.');
