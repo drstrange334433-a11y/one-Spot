@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test shared/validation.test.ts src/utils/tools.test.ts"
+    "test": "tsx --test shared/validation.test.ts src/utils/tools.test.ts worker/index.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
