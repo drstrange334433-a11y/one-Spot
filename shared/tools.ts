@@ -64,7 +64,7 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     slug: 'links',
     name: 'Links',
-    description: 'Shorten URLs, generate custom QR codes, and build WhatsApp chat links.',
+    description: 'Shorten URLs, generate custom QR codes, and build WhatsApp and social profile links.',
     icon: 'link',
     color: '#4F46E5',
     tint: '#EEF2FF',
