@@ -20,6 +20,14 @@ export function LinkShortenerPage() {
   const [error, setError] = useState('');
 
   const anonBlocked = !user && !publicConfig.allowAnonymousShortLinks;
+  const previewCode = alias.trim() || 'your-link';
+  const previewUrl = `${window.location.origin}/${previewCode}`;
+  const makeAlias = () => {
+    const words = ['share', 'spark', 'go', 'click', 'spot', 'hello'];
+    const word = words[Math.floor(Math.random() * words.length)];
+    const suffix = Math.random().toString(36).slice(2, 6);
+    setAlias(`${word}-${suffix}`);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,7 +150,7 @@ export function LinkShortenerPage() {
               ))}
             </div>
             <p className="mt-2 text-xs text-muted dark:text-muted-dark">
-              Your result will use this site's domain, for example {window.location.host}/whatsapp. It will redirect to the long URL you entered.
+              Your short link uses this site's domain and redirects visitors to the destination URL. You can change the ending any time before creating it.
             </p>
           </div>
 
@@ -208,7 +216,7 @@ export function LinkShortenerPage() {
           <button
             type="submit"
             disabled={busy || anonBlocked}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50 dark:bg-primary-dark dark:text-on-primary-dark dark:hover:bg-primary-hover-dark"
+            className="create-link-button flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50 dark:bg-primary-dark dark:text-on-primary-dark dark:hover:bg-primary-hover-dark"
           >
             <span className="material-symbols-outlined text-[18px]">link</span>
             {busy ? 'Creating short link...' : 'Shorten link'}
