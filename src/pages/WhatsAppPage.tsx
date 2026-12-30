@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { TOOL_BY_SLUG } from '../../shared/tools';
 import { buildWhatsAppUrl } from '../utils/passwordGen';
@@ -21,6 +22,7 @@ const COUNTRY_CODES = [
 export function WhatsAppPage() {
   const tool = TOOL_BY_SLUG.get('whatsapp-link')!;
   const { showToast } = useToast();
+  const navigate = useNavigate();
 
   const [countryCode, setCountryCode] = useState('1');
   const [phone, setPhone] = useState('');
@@ -153,6 +155,19 @@ export function WhatsAppPage() {
               <span className="material-symbols-outlined text-[18px]">open_in_new</span>
               Open Chat
             </a>
+            <button
+              type="button"
+              disabled={!waUrl}
+              onClick={() =>
+                navigate(
+                  `/tools/link-shortener?target=${encodeURIComponent(waUrl)}&alias=whatsapp`
+                )
+              }
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-primary/30 bg-primary-container px-4 text-sm font-semibold text-primary hover:bg-primary-container/80 disabled:opacity-40 dark:border-primary-dark/30 dark:bg-primary-container-dark/40 dark:text-primary-dark"
+            >
+              <span className="material-symbols-outlined text-[18px]">link</span>
+              Make short link
+            </button>
           </div>
 
           <div className="mt-6 flex flex-col items-center border-t border-line pt-6 dark:border-line-dark">
