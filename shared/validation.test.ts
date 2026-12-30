@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { validateAlias, validateShortenUrl, validateEmail, validateFileUpload } from './validation';
 import { TOOLS, searchTools } from './tools';
 
-test('tool registry has exactly 21 v1 tools', () => {
-  assert.equal(TOOLS.length, 21);
+test('tool registry has exactly 22 v1 tools', () => {
+  assert.equal(TOOLS.length, 22);
 });
 
 test('searchTools finds PDF tools cleanly', () => {
