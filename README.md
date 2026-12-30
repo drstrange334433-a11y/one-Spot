@@ -2,14 +2,17 @@
 
 One clean place for everyday **Links**, **PDF**, **Image**, **Text**, **Utilities**, and **AI** tools — fast, private, and free to use.
 
-## Included Tools (21)
-- **Links**: Link Shortener, QR Code Generator, WhatsApp Link Generator
+## Included Tools (22)
+- **Links**: Link Shortener, QR Code Generator, WhatsApp Link Generator, Social Link Builder (Instagram, Messenger, Facebook, TikTok, YouTube, Telegram, LinkedIn)
 - **PDF** (browser-local): Merge PDF, Split PDF, Compress PDF, Rotate PDF, Images to PDF, PDF to Images
 - **Image**: Background Remover, Passport Photo Maker, Image to URL
 - **Text**: Word Counter, Case Converter, JSON Formatter
 - **Utilities**: Unit Converter, Password Generator, BMI Calculator
 - **AI** (server-side Gemini): AI Summarizer, AI Translator, Grammar Fix
 - Plus the global **AI Assistant** tool finder (supports optional **High Thinking** mode with `gemini-4-carbon`)
+
+## Install on Mobile
+OneSpot Tools is a Progressive Web App (PWA). Open the deployed site in a supported browser and choose **Install app** (Android/Chrome) or **Add to Home Screen** (iPhone Safari) to add it to your device.
 
 ## Running Locally
 1. Copy `.env.example` to `.env` and configure `GEMINI_API_KEY`.
