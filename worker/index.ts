@@ -19,9 +19,21 @@ async function user(e:Env,t:string){if(!t)return null;try{return await db(e,'/au
 async function profile(e:Env,t:string,id:string){const a=await db(e,`/rest/v1/profiles?select=id,email,full_name,role,is_disabled,created_at&id=eq.${id}`,{},t);return a[0]}
 const publicUser=(p:any)=>({id:p.id,email:p.email,fullName:p.full_name||'',role:p.role,isDisabled:p.is_disabled,createdAt:p.created_at});
 async function generateAI(e:Env,system:string,input:string){
- if(e.AI){const out=await e.AI.run('@cf/meta/llama-3.1-8b-instruct',{messages:[{role:'system',content:system},{role:'user',content:input}]});return typeof out?.response==='string'?out.response:JSON.stringify(out)}
- if(!e.GEMINI_API_KEY)throw Object.assign(new Error('AI service is not configured.'),{status:503,code:'ai_not_configured'});
- const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(e.GEMINI_API_KEY),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:input}]}]})});const d:any=await res.json();if(!res.ok)throw Object.assign(new Error('AI request failed.'),{status:502,code:'ai_error'});return d.candidates?.[0]?.content?.parts?.map((x:any)=>x.text||'').join('')||'';
+ let cloudflareError:unknown=null;
+ if(e.AI){
+  try{
+   const out=await e.AI.run('@cf/meta/llama-3.1-8b-instruct',{messages:[{role:'system',content:system},{role:'user',content:input}],max_tokens:700,temperature:0.25});
+   const text=typeof out?.response==='string'?out.response:typeof out?.result==='string'?out.result:out?.choices?.[0]?.message?.content;
+   if(typeof text==='string'&&text.trim())return text;
+   throw new Error('Cloudflare AI returned an empty response.');
+  }catch(error){cloudflareError=error}
+ }
+ if(e.GEMINI_API_KEY){
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(e.GEMINI_API_KEY),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:input}]}],generationConfig:{temperature:0.25,maxOutputTokens:700}})});
+  const d:any=await res.json();if(!res.ok)throw Object.assign(new Error('AI request failed.'),{status:502,code:'ai_error'});return d.candidates?.[0]?.content?.parts?.map((x:any)=>x.text||'').join('')||'';
+ }
+ if(cloudflareError)throw cloudflareError;
+ throw Object.assign(new Error('AI service is not configured.'),{status:503,code:'ai_not_configured'});
 }
 async function aiQuota(e:Env,r:Request,t:string){
  const a=await user(e,t);
@@ -48,8 +60,8 @@ function fallbackAssistant(message:string){
  const rules:Array<[RegExp,string,string]>=[
   [/whatsapp|messenger|instagram|facebook|telegram|tiktok|social.*link/,"social-link-builder","Create a shareable social-media profile or contact link."],
   [/short.*link|shorten|url short|custom alias|qr.*link/,"link-shortener","Paste your long URL into Link Shortener. You can customize its ending and create a QR code."],
-  [/pdf.*(merge|combine)|combine.*pdf/,"pdf-merger","Upload your PDF files and combine them into one document."],
-  [/qr code|make.*qr/,"qr-code-generator","Enter the URL or text you want encoded and generate a QR code."],
+  [/pdf.*(merge|combine)|combine.*pdf/,"merge-pdf","Upload your PDF files and combine them into one document."],
+  [/qr code|make.*qr/,"qr-code","Enter the URL or text you want encoded and generate a QR code."],
   [/image.*(resize|compress)|compress.*image/,"image-compressor","Upload an image and choose the output settings."],
   [/json|api.*format/,"json-formatter","Paste your JSON to format and validate it."],
   [/password.*(generat|strong)/,"password-generator","Choose the length and options to generate a secure password."]
@@ -103,7 +115,20 @@ export async function handle(r:Request,e:Env):Promise<Response>{
   }
 
   if(p==='/api/tools/run'&&m==='POST'){await db(e,'/rest/v1/rpc/increment_tool_run',{method:'POST',body:JSON.stringify({p_slug:clean(b.slug,80)})}).catch(()=>null);return reply({ok:true})}
-  if(p==='/api/ai/assistant'&&m==='POST'){const msg=clean(b.message,2000);if(!msg)return err(400,'empty_message','Enter a message.');let quota:any=null;try{quota=await consumeAiQuota(e,r,t)}catch{/* Keep tool discovery available if quota storage is temporarily unavailable. */}const fallback=fallbackAssistant(msg);try{const prompt='Recommend one best tool from this catalog: '+TOOLS.map(x=>x.name+' ('+x.slug+')').join(', ')+'. User request: '+msg;const raw=await generateAI(e,'You are OneSpot Tools assistant. Return JSON with reply and tool_slug. Use only an exact tool slug from the catalog or empty string.',prompt);let v:any={};try{v=JSON.parse(raw.replace(/^```json/i,'').replace(/```$/,'').trim())}catch{}const slug=TOOLS.some(x=>x.slug===v.tool_slug)?v.tool_slug:null;return reply({reply:clean(v.reply||raw,2000),toolSlug:slug,thinkingSummary:null,model:e.AI?'@cf/meta/llama-3.1-8b-instruct':'gemini-2.5-flash',quota})}catch{return reply({...fallback,thinkingSummary:null,model:'onespot-fallback',quota})}}
+  if(p==='/api/ai/assistant'&&m==='POST'){
+   const msg=clean(b.message,2000);if(!msg)return err(400,'empty_message','Enter a message.');
+   let quota:any=null;try{quota=await consumeAiQuota(e,r,t)}catch{/* Keep tool discovery available during quota-storage outages. */}
+   const fallback=fallbackAssistant(msg);
+   try{
+    const history=Array.isArray(b.history)?b.history.slice(-8).map((x:any)=>clean(x?.role,12)+': '+clean(x?.text,1200)).join('\\n'):'';
+    const prompt='Available tools (use exact slug): '+TOOLS.map(x=>x.name+' ('+x.slug+')').join(', ')+'.\\nRecent conversation:\\n'+history+'\\nCurrent user request: '+msg+'\\nReturn one JSON object only: {"reply":"helpful direct answer","tool_slug":"exact-slug-or-empty"}.';
+    const raw=await generateAI(e,'You are the OneSpot Tools assistant. Understand English, Urdu and Roman Urdu. Answer naturally and briefly. Recommend a tool only when relevant. Never invent tool slugs. Return valid JSON only.',prompt);
+    let v:any={};const match=raw.match(/\\{[\\s\\S]*\\}/);try{v=JSON.parse(match?match[0]:raw)}catch{}
+    const slug=TOOLS.some(x=>x.slug===v.tool_slug)?v.tool_slug:null;
+    const answer=clean(v.reply||raw,2000);if(!answer)throw new Error('AI response was empty.');
+    return reply({reply:answer,toolSlug:slug,thinkingSummary:null,model:e.AI?'Cloudflare Workers AI':'Gemini',quota});
+   }catch{return reply({...fallback,thinkingSummary:null,model:'onespot-fallback',quota})}
+  }
   if(p==='/api/images'&&m==='GET'){const a=await user(e,t);if(!a)return err(401,'unauthorized','Please sign in.');const rows=await db(e,`/rest/v1/hosted_images?select=id,mime_type,size_bytes,expires_at,created_at&user_id=eq.${a.id}&order=created_at.desc`,{},t);return reply({images:rows.map((x:any)=>({id:x.id,url:'/api/images/'+x.id,mimeType:x.mime_type,sizeBytes:x.size_bytes,expiresAt:x.expires_at,createdAt:x.created_at}))})}
   if(p==='/api/images'&&m==='POST'){const a=await user(e,t);if(!a)return err(401,'unauthorized','Please sign in.');const match=String(b.dataUrl||'').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);if(!match)return err(400,'invalid_image','Upload a JPG, PNG or WebP image.');const raw=atob(match[2]);if(!raw.length||raw.length>5242880)return err(400,'file_too_large','Image must be 5 MB or smaller.');const bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));const ext=match[1]==='image/png'?'png':match[1]==='image/webp'?'webp':'jpg';const id=crypto.randomUUID(),storagePath=a.id+'/'+id+'.'+ext;const up=await fetch(e.SUPABASE_URL+'/storage/v1/object/onespot-images/'+storagePath,{method:'POST',headers:{apikey:e.SUPABASE_PUBLISHABLE_KEY,authorization:'Bearer '+t,'content-type':match[1]},body:bytes});if(!up.ok)return err(502,'upload_failed','Could not store image.');const ttl=[1,7,30].includes(Number(b.ttlDays))?Number(b.ttlDays):7;const expiry=new Date(Date.now()+ttl*86400000).toISOString();const rows=await db(e,'/rest/v1/hosted_images',{method:'POST',headers:{prefer:'return=representation'},body:JSON.stringify({user_id:a.id,storage_path:storagePath,mime_type:match[1],size_bytes:bytes.length,expires_at:expiry})},t);const x=rows[0];return reply({image:{id:x.id,url:'/api/images/'+x.id,mimeType:x.mime_type,sizeBytes:x.size_bytes,expiresAt:x.expires_at,createdAt:x.created_at}},201)}
   const im=p.match(/^\/api\/images\/([^/]+)$/);if(im&&m==='GET'){const rows=await db(e,'/rest/v1/rpc/get_public_image_info',{method:'POST',body:JSON.stringify({p_id:im[1]})});const x=rows?.[0];if(!x)return new Response('Image not found or expired.',{status:404});const r=await fetch(e.SUPABASE_URL+'/storage/v1/object/public/onespot-images/'+x.storage_path);if(!r.ok)return new Response('Image unavailable.',{status:404});return new Response(r.body,{headers:{'content-type':x.mime_type,'cache-control':'public,max-age=3600','x-content-type-options':'nosniff'}})}
