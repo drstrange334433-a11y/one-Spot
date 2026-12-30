@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CATEGORIES } from '../../shared/tools';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+
+type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }> };
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -12,6 +14,31 @@ export function Header() {
   const [catOpen, setCatOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  const handleInstall = async () => {
+    if (!installPrompt) {
+      window.alert('To install OneSpot, open your browser menu and choose “Install app” or “Add to Home Screen”.');
+      return;
+    }
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,9 +53,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link to="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-sm dark:bg-primary-dark dark:text-on-primary-dark">
-              <span className="material-symbols-outlined filled text-[20px]">widgets</span>
-            </span>
+            <img src="/icon.svg" alt="" className="h-10 w-10 shrink-0 drop-shadow-sm" />
             <span className="text-[17px] font-bold tracking-tight text-ink dark:text-ink-dark">
               OneSpot Tools
             </span>
@@ -122,6 +147,17 @@ export function Header() {
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:bg-surface-subtle lg:hidden dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark dark:hover:bg-surface-subtle-dark"
           >
             <span className="material-symbols-outlined text-[20px]">search</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleInstall()}
+            aria-label="Install OneSpot Tools"
+            title="Install OneSpot on this device"
+            className="hidden h-10 items-center gap-1.5 rounded-xl border border-primary/20 bg-primary-container px-3 text-sm font-semibold text-primary hover:-translate-y-0.5 hover:shadow-sm sm:inline-flex dark:border-primary-dark/30 dark:bg-primary-container-dark/40 dark:text-primary-dark"
+          >
+            <span className="material-symbols-outlined text-[18px]">install_mobile</span>
+            Install
           </button>
 
           <button
