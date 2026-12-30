@@ -353,3 +353,58 @@ create policy blocked_domains_admin_update on public.blocked_domains
   with check (public.is_admin((select auth.uid())));
 create policy blocked_domains_admin_delete on public.blocked_domains
   for delete to authenticated using (public.is_admin((select auth.uid())));
+
+-- Do not expose password hashes or protected destinations from public RPCs.
+drop function if exists public.create_short_link(text,text,uuid,text,timestamptz);
+create function public.create_short_link(
+  p_code text, p_target_url text, p_user_id uuid,
+  p_password text default null, p_expires_at timestamptz default null
+) returns jsonb
+language plpgsql security definer set search_path=''
+as $$
+declare l public.short_links%rowtype;
+begin
+  if p_user_id is not null and p_user_id is distinct from auth.uid() then
+    raise exception 'invalid_owner' using errcode='42501';
+  end if;
+  insert into public.short_links(code,target_url,user_id,password_hash,password_salt,expires_at)
+  values(p_code,p_target_url,p_user_id,
+    case when coalesce(p_password,'')='' then null else extensions.crypt(p_password,extensions.gen_salt('bf',12)) end,
+    null,p_expires_at)
+  returning * into l;
+  return jsonb_build_object(
+    'id',l.id,'code',l.code,'target_url',l.target_url,
+    'expires_at',l.expires_at,'has_password',l.password_hash is not null,
+    'created_at',l.created_at
+  );
+end;
+$$;
+grant execute on function public.create_short_link(text,text,uuid,text,timestamptz) to anon,authenticated;
+
+create or replace function public.resolve_short_link(
+  p_code text,p_country text default 'Unknown',p_referrer text default 'Direct',p_device text default 'Desktop'
+) returns table(status text,target_url text,link_id uuid,password_required boolean)
+language plpgsql security definer set search_path=''
+as $$
+declare l public.short_links%rowtype;
+begin
+  select * into l from public.short_links where lower(code)=lower(trim(p_code)) limit 1;
+  if not found then return query select 'not_found',null::text,null::uuid,false; return; end if;
+  if l.is_disabled then return query select 'disabled',null::text,l.id,false; return; end if;
+  if l.expires_at is not null and l.expires_at<=now() then return query select 'expired',null::text,l.id,false; return; end if;
+  return query select 'ok',case when l.password_hash is null then l.target_url else null::text end,l.id,(l.password_hash is not null);
+end;
+$$;
+
+create or replace function public.unlock_short_link(p_link_id uuid,p_password text)
+returns text
+language sql security definer set search_path=''
+as $$
+  select l.target_url from public.short_links l
+  where l.id=p_link_id and l.password_hash is not null
+    and extensions.crypt(p_password,l.password_hash)=l.password_hash
+    and not l.is_disabled and (l.expires_at is null or l.expires_at>now())
+  limit 1;
+$$;
+revoke all on function public.unlock_short_link(uuid,text) from public;
+grant execute on function public.unlock_short_link(uuid,text) to anon,authenticated;
