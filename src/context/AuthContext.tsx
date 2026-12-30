@@ -77,12 +77,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let active = true;
     (async () => {
       await refreshConfig();
+      if (active) await refreshMe();
       if (active) setLoading(false);
     })();
     return () => {
       active = false;
     };
-  }, [refreshConfig]);
+  }, [refreshConfig, refreshMe]);
 
   const login = async (email: string, password: string) => {
     const res = await apiFetch<{ token: string; user: UserProfile; favorites: string[] }>(
