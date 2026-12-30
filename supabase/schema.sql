@@ -327,3 +327,10 @@ create policy "Public reads site settings" on public.site_settings
 drop policy if exists "Public reads blocked domains" on public.blocked_domains;
 create policy "Public reads blocked domains" on public.blocked_domains
   for select to anon, authenticated using (true);
+
+-- Foreign-key indexes and explicit deny policy for direct usage-bucket access.
+create index if not exists idx_favorites_tool_slug on public.favorites(tool_slug);
+create index if not exists idx_hosted_images_user_created on public.hosted_images(user_id, created_at desc);
+drop policy if exists "No direct usage bucket access" on public.usage_buckets;
+create policy "No direct usage bucket access" on public.usage_buckets
+  for all to anon, authenticated using (false) with check (false);
