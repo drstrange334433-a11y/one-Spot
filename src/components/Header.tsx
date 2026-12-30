@@ -154,10 +154,10 @@ export function Header() {
             onClick={() => void handleInstall()}
             aria-label="Install OneSpot Tools"
             title="Install OneSpot on this device"
-            className="hidden h-10 items-center gap-1.5 rounded-xl border border-primary/20 bg-primary-container px-3 text-sm font-semibold text-primary hover:-translate-y-0.5 hover:shadow-sm sm:inline-flex dark:border-primary-dark/30 dark:bg-primary-container-dark/40 dark:text-primary-dark"
+            className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-xl border border-primary/20 bg-primary-container text-sm font-semibold text-primary hover:-translate-y-0.5 hover:shadow-sm sm:w-auto sm:px-3 dark:border-primary-dark/30 dark:bg-primary-container-dark/40 dark:text-primary-dark"
           >
             <span className="material-symbols-outlined text-[18px]">install_mobile</span>
-            Install
+            <span className="hidden sm:inline">Install</span>
           </button>
 
           <button
