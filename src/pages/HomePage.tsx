@@ -23,10 +23,10 @@ export function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* Hero */}
-      <section className="mx-auto max-w-4xl text-center">
+      <section className="hero-glow mx-auto max-w-4xl rounded-[2rem] px-3 py-8 text-center sm:px-8 sm:py-12">
         <h1 className="text-balance text-[36px] font-bold leading-[1.12] tracking-tight text-ink sm:text-[48px] dark:text-ink-dark">
           Every everyday tool,{' '}
-          <span className="sm:whitespace-nowrap text-primary dark:text-primary-dark">
+          <span className="brand-gradient sm:whitespace-nowrap">
             in one clean spot
           </span>
         </h1>
@@ -115,7 +115,7 @@ export function HomePage() {
               <Link
                 key={cat.slug}
                 to={`/category/${cat.slug}`}
-                className="group flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] hover:border-primary/40 dark:border-line-dark dark:bg-surface-dark dark:hover:border-primary-dark/50"
+                className="group hover-lift flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] hover:border-primary/40 dark:border-line-dark dark:bg-surface-dark dark:hover:border-primary-dark/50"
               >
                 <span
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
