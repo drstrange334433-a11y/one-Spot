@@ -17,6 +17,7 @@ import { ShortLinkResultPage } from './pages/ShortLinkResultPage';
 import { ShortLinkRedirectPage } from './pages/ShortLinkRedirectPage';
 import { QrCodePage } from './pages/QrCodePage';
 import { WhatsAppPage } from './pages/WhatsAppPage';
+import { SocialLinkPage } from './pages/SocialLinkPage';
 import { PdfToolPage } from './pages/PdfToolPage';
 import { BackgroundRemoverPage } from './pages/BackgroundRemoverPage';
 import { PassportPhotoPage } from './pages/PassportPhotoPage';
@@ -149,6 +150,7 @@ function AppRoutes() {
               <Route path="/tools/link-shortener/result" element={<ShortLinkResultPage />} />
               <Route path="/tools/qr-code" element={<QrCodePage />} />
               <Route path="/tools/whatsapp-link" element={<WhatsAppPage />} />
+              <Route path="/tools/social-link-builder" element={<SocialLinkPage />} />
 
               {/* PDF tools */}
               <Route path="/tools/merge-pdf" element={<PdfToolPage mode="merge-pdf" />} />
