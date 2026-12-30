@@ -1,9 +1,18 @@
 // Client API helper keeping auth token strictly in memory (never localStorage).
 
-let memoryToken: string | null = null;
+let memoryToken: string | null = (() => {
+  try { return typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('onespot_access_token') : null; }
+  catch { return null; }
+})();
 
 export function setAuthToken(token: string | null): void {
   memoryToken = token;
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      if (token) sessionStorage.setItem('onespot_access_token', token);
+      else sessionStorage.removeItem('onespot_access_token');
+    }
+  } catch { /* session storage can be disabled; in-memory auth still works */ }
 }
 
 export function getAuthToken(): string | null {
