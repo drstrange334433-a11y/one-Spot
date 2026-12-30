@@ -2,8 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TOOL_BY_SLUG } from '../../shared/tools';
 import { ToolPageHeader } from '../components/ToolCard';
+import { buildSocialProfileUrl, type SocialPlatform } from '../utils/socialLinks';
 
-type Platform = 'instagram' | 'messenger' | 'facebook' | 'tiktok' | 'youtube' | 'telegram' | 'linkedin';
+type Platform = SocialPlatform;
 const PLATFORMS: Array<{ id: Platform; name: string; prefix: string; hint: string; alias: string; icon: string }> = [
   { id: 'instagram', name: 'Instagram', prefix: '@', hint: 'Your Instagram username', alias: 'instagram', icon: 'photo_camera' },
   { id: 'messenger', name: 'Messenger', prefix: '', hint: 'Your Facebook username or page name', alias: 'messenger', icon: 'chat' },
@@ -14,21 +15,6 @@ const PLATFORMS: Array<{ id: Platform; name: string; prefix: string; hint: strin
   { id: 'linkedin', name: 'LinkedIn', prefix: '', hint: 'Your LinkedIn public profile slug', alias: 'linkedin', icon: 'work' },
 ];
 
-function buildDestination(platform: Platform, value: string): string {
-  const clean = value.trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-  if (/^https?:\/\//i.test(value.trim())) return new URL(value.trim()).toString();
-  if (!clean || /[\s?#]/.test(clean)) throw new Error('Enter a valid username or a complete profile URL.');
-  switch (platform) {
-    case 'instagram': return `https://www.instagram.com/${encodeURIComponent(clean)}/`;
-    case 'messenger': return `https://m.me/${encodeURIComponent(clean)}`;
-    case 'facebook': return `https://www.facebook.com/${encodeURIComponent(clean)}`;
-    case 'tiktok': return `https://www.tiktok.com/@${encodeURIComponent(clean)}`;
-    case 'youtube': return `https://www.youtube.com/@${encodeURIComponent(clean)}`;
-    case 'telegram': return `https://t.me/${encodeURIComponent(clean)}`;
-    case 'linkedin': return `https://www.linkedin.com/in/${encodeURIComponent(clean)}`;
-  }
-}
-
 export function SocialLinkPage() {
   const tool = TOOL_BY_SLUG.get('social-link-builder')!;
   const navigate = useNavigate();
@@ -38,7 +24,7 @@ export function SocialLinkPage() {
   const [error, setError] = useState('');
   const selected = useMemo(() => PLATFORMS.find((item) => item.id === platform)!, [platform]);
   const destination = useMemo(() => {
-    try { return username.trim() ? buildDestination(platform, username) : ''; } catch { return ''; }
+    try { return username.trim() ? buildSocialProfileUrl(platform, username) : ''; } catch { return ''; }
   }, [platform, username]);
 
   const changePlatform = (next: Platform) => {
