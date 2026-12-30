@@ -11,8 +11,8 @@ export function LinkShortenerPage() {
   const { user, publicConfig } = useAuth();
   const navigate = useNavigate();
 
-  const [targetUrl, setTargetUrl] = useState('');
-  const [alias, setAlias] = useState('');
+  const [targetUrl, setTargetUrl] = useState(() => new URLSearchParams(window.location.search).get('target') ?? '');
+  const [alias, setAlias] = useState(() => new URLSearchParams(window.location.search).get('alias') ?? '');
   const [password, setPassword] = useState('');
   const [expiresAt, setExpiresAt] = useState('');
   const [showOptions, setShowOptions] = useState(false);
@@ -123,6 +123,26 @@ export function LinkShortenerPage() {
             </div>
             <p className="mt-1 text-xs text-muted dark:text-muted-dark">
               Leave blank for an automatic short link. Or choose 3–32 letters, numbers, hyphens, or underscores.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted dark:text-muted-dark">Quick aliases:</span>
+              {['whatsapp', 'messenger', 'contact'].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setAlias(preset)}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    alias === preset
+                      ? 'border-primary bg-primary-container text-primary dark:border-primary-dark dark:bg-primary-container-dark/50 dark:text-primary-dark'
+                      : 'border-line bg-surface text-ink hover:bg-surface-subtle dark:border-line-dark dark:bg-bg-dark dark:text-ink-dark'
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-muted dark:text-muted-dark">
+              Your result will use this site's domain, for example {window.location.host}/whatsapp. It will redirect to the long URL you entered.
             </p>
           </div>
 
