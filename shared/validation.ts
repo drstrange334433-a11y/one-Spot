@@ -19,8 +19,8 @@ export function validateShortenUrl(
   if (!trimmed) {
     return { valid: false, error: 'Please enter a destination URL.' };
   }
-  if (trimmed.length > 2048) {
-    return { valid: false, error: 'URL must be 2,048 characters or fewer.' };
+  if (trimmed.length > 8192) {
+    return { valid: false, error: 'URL must be 8,192 characters or fewer.' };
   }
 
   let candidate = trimmed;
