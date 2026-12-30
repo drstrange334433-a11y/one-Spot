@@ -301,3 +301,19 @@ button:not(:disabled):active { transform: scale(.985); }
   .brand-logo, .tool-card, button { transition: none !important; }
   button:not(:disabled):active, .tool-card:hover, .brand-logo:hover { transform: none !important; }
 }
+
+
+/* Refreshed identity + animated page headings */
+@keyframes brand-mark-arrive { 0% { opacity: 0; transform: rotate(-14deg) scale(.78); } 70% { transform: rotate(4deg) scale(1.06); } 100% { opacity: 1; transform: rotate(0) scale(1); } }
+@keyframes heading-reveal { from { opacity: 0; transform: translateY(13px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes heading-sheen { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.header-brand-mark, .footer-brand-mark { animation: brand-mark-arrive 650ms cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 5px 12px rgba(37,99,235,.20)); transition: transform 220ms ease, filter 220ms ease; }
+.header-brand-mark:hover, .footer-brand-mark:hover { transform: rotate(-5deg) scale(1.07); filter: drop-shadow(0 9px 16px rgba(37,99,235,.30)); }
+main h1, main h2, .hero-glow h1 { animation: heading-reveal 650ms cubic-bezier(.2,.8,.2,1) both; }
+main h2 { animation-delay: 90ms; }
+.hero-glow h1 { animation-delay: 120ms; }
+.brand-gradient { background-size: 240% 100%; animation: heading-sheen 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+ .header-brand-mark, .footer-brand-mark, main h1, main h2, .hero-glow h1, .brand-gradient { animation: none !important; }
+ .header-brand-mark, .footer-brand-mark { transition: none !important; }
+}
