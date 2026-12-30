@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator - Mobile — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+          <span class="font-title text-title-md whitespace-nowrap" data-design-text-token="title-md">OneSpot Tools</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Search tools" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span></button>
+          <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <section class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-background" data-design-text-token="headline-lg-mobile">QR Code Generator</h1>
+            <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Create QR codes for URL, text, WiFi, phone, or WhatsApp.</p>
+          </div>
+        </section>
+
+        <!-- Live Preview Card -->
+        <section aria-label="QR Preview" class="bg-light-surface border border-light-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-center gap-gutter-md">
+          <div class="w-40 h-40 bg-light-surface rounded-md p-3 border border-light-border flex items-center justify-center">
+            <svg id="m-qr-svg" viewBox="0 0 100 100" class="w-full h-full text-light-on-surface" role="img" aria-label="Live QR code preview">
+              <rect x="4" y="4" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"></rect>
+              <rect x="12" y="12" width="12" height="12" fill="currentColor"></rect>
+              <rect x="68" y="4" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"></rect>
+              <rect x="76" y="12" width="12" height="12" fill="currentColor"></rect>
+              <rect x="4" y="68" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"></rect>
+              <rect x="12" y="76" width="12" height="12" fill="currentColor"></rect>
+              <rect x="40" y="8" width="8" height="8" fill="currentColor"></rect>
+              <rect x="40" y="36" width="20" height="8" fill="currentColor"></rect>
+              <rect x="48" y="48" width="12" height="12" fill="currentColor"></rect>
+              <rect x="68" y="44" width="8" height="16" fill="currentColor"></rect>
+              <rect x="40" y="68" width="12" height="12" fill="currentColor"></rect>
+              <rect x="80" y="80" width="12" height="12" fill="currentColor"></rect>
+            </svg>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs w-full">
+            <button type="button" class="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">PNG</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-1 min-h-[44px] rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">code</span>
+              <span data-design-text-token="label-md">SVG</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tabs & Settings -->
+        <section aria-label="QR Code Settings" class="bg-light-surface border border-light-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-m-tab="url" class="m-qr-tab px-3 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">URL</span></button>
+            <button type="button" data-m-tab="text" class="m-qr-tab px-3 min-h-[44px] rounded-md bg-light-surface-subtle text-light-muted font-label text-label-sm"><span data-design-text-token="label-sm">Text</span></button>
+            <button type="button" data-m-tab="wifi" class="m-qr-tab px-3 min-h-[44px] rounded-md bg-light-surface-subtle text-light-muted font-label text-label-sm"><span data-design-text-token="label-sm">WiFi</span></button>
+            <button type="button" data-m-tab="phone" class="m-qr-tab px-3 min-h-[44px] rounded-md bg-light-surface-subtle text-light-muted font-label text-label-sm"><span data-design-text-token="label-sm">Phone</span></button>
+            <button type="button" data-m-tab="whatsapp" class="m-qr-tab px-3 min-h-[44px] rounded-md bg-light-surface-subtle text-light-muted font-label text-label-sm"><span data-design-text-token="label-sm">WhatsApp</span></button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-qr-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Content</label>
+            <input id="m-qr-input" type="text" value="https://onespot.example" class="w-full h-12 px-gutter-md rounded-md bg-light-surface border border-light-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="m-qr-color" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Color</label>
+              <select id="m-qr-color" class="w-full h-12 px-3 rounded-md bg-light-surface border border-light-border font-body text-body-sm">
+                <option value="text-light-on-surface">Slate</option>
+                <option value="text-light-primary">Indigo</option>
+                <option value="text-cat-image">Green</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="m-qr-size" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Size</label>
+              <select id="m-qr-size" class="w-full h-12 px-3 rounded-md bg-light-surface border border-light-border font-body text-body-sm">
+                <option>512 px</option>
+                <option selected>1024 px</option>
+                <option>2048 px</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="m-qr-logo" class="h-12 px-gutter-md rounded-md bg-light-surface-subtle border border-dashed border-light-outline flex items-center justify-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload</span>
+            <span data-design-text-token="label-sm">Upload center logo (optional)</span>
+            <input id="m-qr-logo" type="file" accept="image/*" class="sr-only">
+          </label>
+        </section>
+
+      </div>
+    </main>
+
+        <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-page-margin-mobile py-gutter-lg pb-24 flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap gap-gutter-md">
+        <a href="#about" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">About</a>
+        <a href="#contact" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Contact</a>
+        <a href="#privacy" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Privacy</a>
+        <a href="#terms" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Terms</a>
+        <a href="#report-abuse" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Report Abuse</a>
+      </div>
+      <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools</p>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-4 right-4 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+      </button>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.m-qr-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.className = active
+              ? 'm-qr-tab px-3 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'm-qr-tab px-3 min-h-[44px] rounded-md bg-light-surface-subtle text-light-muted font-label text-label-sm';
+          });
+        });
+      });
+      var color = document.getElementById('m-qr-color');
+      var svg = document.getElementById('m-qr-svg');
+      if (color && svg) {
+        color.addEventListener('change', function () {
+          svg.setAttribute('class', 'w-full h-full ' + color.value);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

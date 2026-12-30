@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protected Link - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <nav aria-label="Main navigation" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#all-tools" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">All Tools</a>
+            <a href="#cat-links" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">Categories</a>
+          </nav>
+        </div>
+        <div class="flex-1 max-w-md">
+          <form role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-muted pointer-events-none text-title-lg" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-gutter-md rounded-md bg-light-surface-subtle border border-light-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </form>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Log in</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content: Centered Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-section">
+      <section aria-label="Password protected link" class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="w-12 h-12 rounded-full bg-cat-links-tint text-cat-links flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+          </span>
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">This link is password protected</h1>
+          <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Enter the password to continue to the destination.</p>
+        </div>
+
+        <!-- Destination Domain Preview -->
+        <div class="rounded-md bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs text-light-muted dark:text-dark-muted">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">public</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Destination domain:</span>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">docs.onespot.example</span>
+        </div>
+
+        <form id="protected-form" novalidate class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="gate-password" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Password</label>
+            <input id="gate-password" type="password" placeholder="Enter link password" class="w-full h-12 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <p id="wrong-pw-error" hidden class="font-body text-body-sm text-error flex items-center gap-1" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+              <span>Incorrect password. Please check and try again.</span>
+            </p>
+          </div>
+
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm w-full min-h-[44px] px-gutter-lg rounded-md bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Continue</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+          <button id="demo-wrong-pw" type="button" class="font-label text-label-sm text-light-muted hover:text-light-on-surface underline" data-design-text-token="label-sm">Preview wrong password</button>
+          <a href="#report-abuse" class="inline-flex items-center gap-1 font-body text-body-sm text-light-muted hover:text-error" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+            <span>Report link</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+        <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg pb-24 flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#about" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">AI Assistant</span>
+      </button>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      var demoBtn = document.getElementById('demo-wrong-pw');
+      var err = document.getElementById('wrong-pw-error');
+      var input = document.getElementById('gate-password');
+      if (demoBtn && err && input) {
+        demoBtn.addEventListener('click', function () {
+          var showing = !err.hidden;
+          err.hidden = showing;
+          input.classList.toggle('border-error', !showing);
+        });
+      }
+      var form = document.getElementById('protected-form');
+      if (form && err && input) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var empty = input.value.trim().length === 0;
+          err.hidden = !empty;
+          input.classList.toggle('border-error', empty);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Tool Upload - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <nav aria-label="Main navigation" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#all-tools" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">All Tools</a>
+            <a href="#cat-pdf" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">Categories</a>
+          </nav>
+        </div>
+        <div class="flex-1 max-w-md">
+          <form role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-muted pointer-events-none text-title-lg" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-gutter-md rounded-md bg-light-surface-subtle border border-light-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </form>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Log in</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="max-w-4xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+        <!-- Breadcrumb & Title -->
+        <section class="flex flex-col gap-gutter-sm">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-light-muted">
+            <a href="#home" class="font-body text-body-sm hover:text-light-primary" data-design-text-token="body-sm">Home</a>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <a href="#cat-pdf" class="font-body text-body-sm hover:text-light-primary" data-design-text-token="body-sm">PDF</a>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Merge PDF</span>
+          </nav>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">call_merge</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-lg">Merge PDF</h1>
+              <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Combine multiple PDF documents into one clean file in the order you choose.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Drop Zone & File List Card -->
+        <section aria-label="PDF Upload" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+
+          <!-- Drag-and-drop Zone -->
+          <label for="pdf-file-input" class="border-2 border-dashed border-light-outline rounded-lg bg-light-surface-subtle hover:bg-light-primary-container/30 p-gutter-xl flex flex-col items-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+            <span class="w-14 h-14 rounded-full bg-cat-pdf-tint text-cat-pdf flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+            </span>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Drag &amp; drop PDF files here, or click to browse</span>
+            <span class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Supports .pdf files up to 50 MB each</span>
+            <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" multiple class="sr-only">
+          </label>
+
+          <!-- Invalid File Error -->
+          <div id="pdf-invalid-error" hidden class="rounded-md bg-cat-pdf-tint border border-error/30 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-error">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Invalid file type: &#34;invoice-scan.jpg&#34; is not a PDF. Please upload .pdf files only.</span>
+            </div>
+            <button id="dismiss-pdf-err" type="button" aria-label="Dismiss error" class="p-1 rounded-sm hover:bg-light-surface"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span></button>
+          </div>
+
+          <!-- Selected Files List (Reorder & Remove) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Files to merge (3)</h2>
+              <button id="preview-invalid-btn" type="button" class="font-label text-label-sm text-light-muted hover:text-light-on-surface underline" data-design-text-token="label-sm">Preview invalid file error</button>
+            </div>
+
+            <ul id="pdf-file-list" class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-subtle border border-light-border">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-muted cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <span class="w-9 h-9 rounded-sm bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">picture_as_pdf</span></span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">01_Cover_Letter.pdf</p>
+                    <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">420 KB · 2 pages</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" aria-label="Move up" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span></button>
+                  <button type="button" aria-label="Move down" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span></button>
+                  <button type="button" aria-label="Remove file" class="w-9 h-9 rounded-sm hover:bg-cat-pdf-tint text-error flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span></button>
+                </div>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-subtle border border-light-border">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-muted cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <span class="w-9 h-9 rounded-sm bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">picture_as_pdf</span></span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">02_Financial_Summary_Q4.pdf</p>
+                    <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">1.8 MB · 12 pages</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" aria-label="Move up" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span></button>
+                  <button type="button" aria-label="Move down" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span></button>
+                  <button type="button" aria-label="Remove file" class="w-9 h-9 rounded-sm hover:bg-cat-pdf-tint text-error flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span></button>
+                </div>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-subtle border border-light-border">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-muted cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <span class="w-9 h-9 rounded-sm bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">picture_as_pdf</span></span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">03_Appendix_Signed.pdf</p>
+                    <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">640 KB · 4 pages</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" aria-label="Move up" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span></button>
+                  <button type="button" aria-label="Move down" class="w-9 h-9 rounded-sm hover:bg-light-surface text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span></button>
+                  <button type="button" aria-label="Remove file" class="w-9 h-9 rounded-sm hover:bg-cat-pdf-tint text-error flex items-center justify-center"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span></button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Privacy Note + Merge Button -->
+          <div class="pt-gutter-md border-t border-light-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs text-cat-image">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield</span>
+              <span class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Files stay on your device — processed locally in your browser.</span>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call_merge</span>
+              <span data-design-text-token="label-lg">Merge</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section pb-24 flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#about" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">AI Assistant</span>
+      </button>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var previewBtn = document.getElementById('preview-invalid-btn');
+      var errBox = document.getElementById('pdf-invalid-error');
+      var dismissBtn = document.getElementById('dismiss-pdf-err');
+      if (previewBtn && errBox) {
+        previewBtn.addEventListener('click', function () { errBox.hidden = !errBox.hidden; });
+      }
+      if (dismissBtn && errBox) {
+        dismissBtn.addEventListener('click', function () { errBox.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>

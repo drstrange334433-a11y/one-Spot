@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <nav aria-label="Main navigation" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#all-tools" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">All Tools</a>
+            <a href="#categories" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">Categories</a>
+          </nav>
+        </div>
+        <div class="flex-1 max-w-md">
+          <form role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-muted pointer-events-none text-title-lg" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-gutter-md rounded-md bg-light-surface-subtle border border-light-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </form>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Log in</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-section">
+      <div class="w-full max-w-md bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+
+        <div class="text-center flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Welcome to OneSpot Tools</h1>
+          <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Save your short links, analytics, and favorite utilities.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-md bg-light-surface-subtle border border-light-border" role="tablist">
+          <button id="tab-login" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-md bg-light-surface text-light-on-surface font-label text-label-md shadow-sm"><span data-design-text-token="label-md">Log in</span></button>
+          <button id="tab-signup" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-md text-light-muted font-label text-label-md"><span data-design-text-token="label-md">Sign up</span></button>
+        </div>
+
+        <!-- Validation Error Banner (hidden by default) -->
+        <div id="auth-error" hidden role="alert" class="p-3 rounded-md bg-light-surface-subtle border border-error flex items-center gap-2">
+          <span class="material-symbols-outlined text-body-lg text-error shrink-0" aria-hidden="true">error</span>
+          <p id="auth-error-msg" class="font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid email address and password (8+ characters).</p>
+        </div>
+
+        <!-- Google OAuth Button -->
+        <button type="button" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-surface hover:bg-light-surface-subtle border border-light-border text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-md">Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 h-px bg-light-border"></div>
+          <span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">or with email</span>
+          <div class="flex-1 h-px bg-light-border"></div>
+        </div>
+
+        <!-- Auth Form -->
+        <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div id="signup-name-wrap" hidden class="flex flex-col gap-1">
+            <label for="auth-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</label>
+            <input id="auth-name" type="text" placeholder="Alex Rivera" class="h-12 px-gutter-md rounded-md bg-light-surface border border-light-border font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="auth-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</label>
+            <input id="auth-email" type="email" value="alex@example.com" placeholder="you@example.com" class="h-12 px-gutter-md rounded-md bg-light-surface border border-light-border font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="auth-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+              <a id="forgot-link" href="#reset-password" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+            <input id="auth-password" type="password" value="••••••••••" placeholder="Enter your password" class="h-12 px-gutter-md rounded-md bg-light-surface border border-light-border font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full min-h-[48px] rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+            <span id="auth-submit-lbl" data-design-text-token="label-lg">Log in</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-sm border-t border-light-border text-center">
+          <a href="#home" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md font-label text-label-md text-light-muted hover:text-light-primary" data-design-text-token="label-md">Continue without account</a>
+        </div>
+
+      </div>
+    </main>
+
+        <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg pb-24 flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#about" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">AI Assistant</span>
+      </button>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var tabLogin = document.getElementById('tab-login');
+      var tabSignup = document.getElementById('tab-signup');
+      var nameWrap = document.getElementById('signup-name-wrap');
+      var submitLbl = document.getElementById('auth-submit-lbl');
+      var forgotLink = document.getElementById('forgot-link');
+      var errBox = document.getElementById('auth-error');
+
+      tabLogin.addEventListener('click', function () {
+        nameWrap.hidden = true;
+        forgotLink.hidden = false;
+        submitLbl.textContent = 'Log in';
+        errBox.hidden = true;
+      });
+      tabSignup.addEventListener('click', function () {
+        nameWrap.hidden = false;
+        forgotLink.hidden = true;
+        submitLbl.textContent = 'Create account';
+        errBox.hidden = true;
+      });
+      document.getElementById('auth-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('auth-email').value.trim();
+        var pw = document.getElementById('auth-password').value;
+        if (!email.includes('@') || pw.length < 8) {
+          errBox.hidden = false;
+        } else {
+          errBox.hidden = true;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

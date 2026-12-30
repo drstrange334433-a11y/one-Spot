@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Tools - Mobile — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+          <span class="font-title text-title-md whitespace-nowrap" data-design-text-token="title-md">OneSpot Tools</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mobile-search-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search tools" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle text-light-muted dark:text-dark-muted hover:text-light-on-surface border border-light-border dark:border-dark-border"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span></button>
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle text-light-muted dark:text-dark-muted hover:text-light-on-surface border border-light-border dark:border-dark-border"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-lg-mobile">All Tools</h1>
+        <p class="font-body text-body-md text-light-muted dark:text-dark-muted" data-design-text-token="body-md">Browse every tool by category or filter below.</p>
+      </div>
+
+      <!-- Search Box -->
+      <form role="search" class="relative flex items-center w-full">
+        <span class="material-symbols-outlined absolute left-3.5 text-light-muted dark:text-dark-muted pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Filter tools" placeholder="Filter tools..." class="w-full h-12 pl-10 pr-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+      </form>
+
+      <!-- Category Filter Chips -->
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by category">
+        <button data-filter="all" aria-pressed="true" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm"><span data-design-text-token="label-sm">All</span></button>
+        <button data-filter="links" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">Links</span></button>
+        <button data-filter="pdf" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">PDF</span></button>
+        <button data-filter="image" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">Image</span></button>
+        <button data-filter="text" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">Text</span></button>
+        <button data-filter="utilities" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">Utilities</span></button>
+        <button data-filter="ai" aria-pressed="false" type="button" class="filter-chip inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-sm"><span data-design-text-token="label-sm">AI</span></button>
+      </div>
+
+      <!-- Links Group -->
+      <section data-category="links" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">Links</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#link-shortener" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">link</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Link Shortener</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Turn long URLs into clean short links.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Link Shortener" aria-pressed="true" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-cat-text shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#qr-generator" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">QR Code Generator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Create custom QR codes for URLs and WiFi.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite QR Code Generator" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#whatsapp-link" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chat</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">WhatsApp Link</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Message any number without saving it.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite WhatsApp Link" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- PDF Group -->
+      <section data-category="pdf" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">PDF</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#compress-pdf" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">compress</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Compress PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Shrink PDF size for email and portals.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Compress PDF" aria-pressed="true" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-cat-text shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#merge-pdf" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">merge_type</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Merge PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Combine multiple PDF files into one.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Merge PDF" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#split-pdf" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">call_split</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Split PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Extract selected pages into new PDFs.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Split PDF" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#rotate-pdf" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">rotate_right</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rotate PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Fix sideways or upside-down PDF pages permanently.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Rotate PDF" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#images-to-pdf" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">collections</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Images to PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Convert JPG and PNG scans into one PDF document.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Images to PDF" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#pdf-to-images" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">PDF to Images</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Export every PDF page as a crisp PNG or JPG.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite PDF to Images" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Image, Text, Utilities, AI Summary Groups -->
+      <section data-category="image" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">Image</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#background-remover" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Background Remover</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Cut out photo backgrounds cleanly.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Background Remover" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#passport-photo" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">badge</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Passport Photo Maker</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Crop and format official ID photos.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Passport Photo Maker" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#image-to-url" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Image to URL</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Upload an image and get a direct shareable link.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Image to URL" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section data-category="text" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">Text</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#word-counter" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Word Counter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Count words, characters, sentences, and reading time.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Word Counter" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#case-converter" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">match_case</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Case Converter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Switch text between UPPERCASE, lowercase, and Title Case.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Case Converter" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#json-formatter" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">data_object</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">JSON Formatter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Validate, pretty-print, and minify JSON payloads.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite JSON Formatter" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section data-category="utilities" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">Utilities</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#unit-converter" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Unit Converter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Convert length, weight, temperature, and area.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Unit Converter" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#password-generator" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">password</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Password Generator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Generate strong, random passwords locally.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Password Generator" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#bmi-calculator" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">monitor_weight</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">BMI Calculator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Check body mass index in metric or imperial units.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite BMI Calculator" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section data-category="ai" class="category-group flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">AI</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#ai-summarizer" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-ai-tint text-cat-ai flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">summarize</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AI Summarizer</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Condense long articles into key points.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite AI Summarizer" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#ai-translator" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-ai-tint text-cat-ai flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">translate</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AI Translator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Translate natural text across 40+ languages clearly.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite AI Translator" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex items-center justify-between gap-gutter-sm">
+            <a href="#grammar-fix" class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-cat-ai-tint text-cat-ai flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">spellcheck</span></span>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Grammar Fix</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Polish spelling, punctuation, and sentence clarity.</p>
+              </div>
+            </a>
+            <button type="button" aria-label="Favorite Grammar Fix" aria-pressed="false" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-muted shrink-0"><span class="material-symbols-outlined" aria-hidden="true">star</span></button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Mobile Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-page-margin-mobile py-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Categories</h3>
+          <a href="#cat-links" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Links</a>
+          <a href="#cat-pdf" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">PDF</a>
+          <a href="#cat-image" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Image</a>
+          <a href="#cat-text" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Text</a>
+          <a href="#cat-utilities" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Utilities</a>
+          <a href="#cat-ai" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">AI</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Info &amp; Safety</h3>
+          <a href="#about" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+      <p class="font-body text-body-sm text-light-muted dark:text-dark-muted pt-gutter-md border-t border-light-border dark:border-dark-border" data-design-text-token="body-sm">© 2026 OneSpot Tools</p>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-4 right-4 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+      </button>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      var groups = document.querySelectorAll('.category-group');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            c.classList.toggle('bg-light-primary', active);
+            c.classList.toggle('text-light-on-primary', active);
+            c.classList.toggle('border-light-primary', active);
+            c.classList.toggle('bg-light-surface', !active);
+            c.classList.toggle('text-light-on-surface', !active);
+            c.classList.toggle('border-light-border', !active);
+          });
+          groups.forEach(function (g) {
+            g.hidden = filter !== 'all' && g.getAttribute('data-category') !== filter;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

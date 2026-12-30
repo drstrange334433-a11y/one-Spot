@@ -1,11 +1,35 @@
-<div align="center">
+# OneSpot Tools
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+One clean place for everyday **Links**, **PDF**, **Image**, **Text**, **Utilities**, and **AI** tools — fast, private, and free to use.
 
-  <h1>Built with AI Studio</h2>
+## Included Tools (21)
+- **Links**: Link Shortener, QR Code Generator, WhatsApp Link Generator
+- **PDF** (browser-local): Merge PDF, Split PDF, Compress PDF, Rotate PDF, Images to PDF, PDF to Images
+- **Image**: Background Remover, Passport Photo Maker, Image to URL
+- **Text**: Word Counter, Case Converter, JSON Formatter
+- **Utilities**: Unit Converter, Password Generator, BMI Calculator
+- **AI** (server-side Gemini): AI Summarizer, AI Translator, Grammar Fix
+- Plus the global **AI Assistant** tool finder (supports optional **High Thinking** mode with `gemini-4-carbon`)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Running Locally
+1. Copy `.env.example` to `.env` and configure `GEMINI_API_KEY`.
+2. Install dependencies: `npm install`.
+3. Start development server: `npm run dev` (serves Express API + Vite on port `3000`).
+4. Run unit tests: `npx --yes tsx --test shared/validation.test.ts src/utils/tools.test.ts`.
+5. Build for production: `npm run build`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Environment Variables
+- `GEMINI_API_KEY` — Server-side Gemini API key (configured via Secrets in AI Studio).
+- `APP_URL` — Public base URL for short links and metadata.
+- `IP_HASH_SALT` — Salt for brief abuse-prevention IP hashing (auto-generated in dev if omitted).
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AI_GATEWAY_ID` — Optional variables when deploying to Cloudflare Workers + Supabase (`supabase/schema.sql`, `wrangler.jsonc`, `worker/index.ts`).
 
-</div>
+## Key Libraries & Licences
+- React, React Router DOM (MIT)
+- Tailwind CSS v4 (MIT)
+- `pdf-lib` (MIT)
+- `pdfjs-dist` (Apache-2.0)
+- `qrcode` (MIT)
+- `@google/genai` (Apache-2.0)
+- Express (MIT)
+- Inter Font & Material Symbols Outlined (OFL / Apache-2.0)

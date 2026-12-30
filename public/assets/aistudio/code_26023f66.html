@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Users - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#user-dashboard" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md">Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row gap-gutter-xl">
+      <aside aria-label="Admin navigation" class="w-full md:w-60 shrink-0">
+        <nav class="bg-light-surface border border-light-border rounded-lg p-3 flex flex-col gap-1 shadow-[0_4px_16px_rgba(15,23,42,0.06)]">
+          <a href="#admin-dashboard" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-md">Dashboard</span></a>
+          <a href="#admin-links" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span><span data-design-text-token="label-md">Links &amp; Reports</span></a>
+          <a href="#admin-users" class="min-h-[44px] px-3 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span><span data-design-text-token="label-md">Users</span></a>
+          <a href="#admin-tools" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span><span data-design-text-token="label-md">Tools</span></a>
+          <a href="#admin-settings" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-md">Settings</span></a>
+          <a href="#admin-messages" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span><span data-design-text-token="label-md">Messages</span></a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Users</h1>
+          <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Manage registered accounts, inspect link activity, and suspend or reactivate users.</p>
+        </div>
+
+        <section class="bg-light-surface border border-light-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="relative flex-1 max-w-sm">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-muted text-title-lg pointer-events-none" aria-hidden="true">search</span>
+              <input id="au-search" type="search" aria-label="Search users" placeholder="Search by name or email..." class="w-full h-11 pl-10 pr-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">Showing 3 of 12,480 users</span>
+          </div>
+
+          <div id="au-table-wrap" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border text-light-muted">
+                  <th class="py-3 px-3 font-label text-label-sm" data-design-text-token="label-sm">Name</th>
+                  <th class="py-3 px-3 font-label text-label-sm" data-design-text-token="label-sm">Email</th>
+                  <th class="py-3 px-3 font-label text-label-sm" data-design-text-token="label-sm">Role</th>
+                  <th class="py-3 px-3 font-label text-label-sm" data-design-text-token="label-sm">Links</th>
+                  <th class="py-3 px-3 font-label text-label-sm" data-design-text-token="label-sm">Status</th>
+                  <th class="py-3 px-3 font-label text-label-sm text-right" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="au-tbody" class="divide-y divide-light-border">
+                <tr>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Sara Khan</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-muted" data-design-text-token="body-sm">sara.k@example.com</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">User</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">24</td>
+                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cat-image-tint text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-3 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" data-name="Sara Khan" data-email="sara.k@example.com" data-role="User" data-links="24" data-status="Active" class="au-detail-btn min-h-[36px] px-3 rounded-md bg-light-surface-subtle text-light-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-sm">Details</button>
+                      <button type="button" data-action="Suspend" data-user="Sara Khan" class="au-status-btn min-h-[36px] px-3 rounded-md bg-cat-pdf-tint text-light-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-sm">Suspend</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alex Mercer</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-muted" data-design-text-token="body-sm">alex.m@example.com</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">User</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">8</td>
+                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cat-pdf-tint text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>Suspended</span></td>
+                  <td class="py-3.5 px-3 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" data-name="Alex Mercer" data-email="alex.m@example.com" data-role="User" data-links="8" data-status="Suspended" class="au-detail-btn min-h-[36px] px-3 rounded-md bg-light-surface-subtle text-light-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-sm">Details</button>
+                      <button type="button" data-action="Reactivate" data-user="Alex Mercer" class="au-status-btn min-h-[36px] px-3 rounded-md bg-cat-image-tint text-light-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-sm">Reactivate</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nadia Patel</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-muted" data-design-text-token="body-sm">nadia.admin@example.com</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Admin</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">12</td>
+                  <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cat-image-tint text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Active</span></td>
+                  <td class="py-3.5 px-3 text-right">
+                    <button type="button" data-name="Nadia Patel" data-email="nadia.admin@example.com" data-role="Admin" data-links="12" data-status="Active" class="au-detail-btn min-h-[36px] px-3 rounded-md bg-light-surface-subtle text-light-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-sm">Details</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="au-empty" hidden class="py-12 px-gutter-md text-center flex flex-col items-center gap-gutter-sm">
+            <span class="w-12 h-12 rounded-full bg-light-surface-subtle text-light-muted flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_search</span></span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No users found</h2>
+            <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">No accounts matched your search query.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- User Details Drawer -->
+    <div id="au-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="au-drawer-name" class="fixed inset-0 z-50 flex justify-end bg-light-on-background/40">
+      <div class="w-full max-w-md bg-light-surface h-full p-gutter-xl border-l border-light-border flex flex-col justify-between">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 id="au-drawer-name" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sara Khan</h2>
+            <button id="au-drawer-close" type="button" aria-label="Close drawer" class="w-10 h-10 rounded-md border border-light-border flex items-center justify-center text-light-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+          </div>
+          <div class="flex flex-col gap-gutter-sm bg-light-surface-subtle rounded-lg p-gutter-md">
+            <div class="flex justify-between"><span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">Email</span><span id="au-drawer-email" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">sara.k@example.com</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">Role</span><span id="au-drawer-role" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">User</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">Short Links</span><span id="au-drawer-links" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">24</span></div>
+            <div class="flex justify-between"><span class="font-label text-label-sm text-light-muted" data-design-text-token="label-sm">Status</span><span id="au-drawer-status" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Active</span></div>
+          </div>
+        </div>
+        <button id="au-drawer-done" type="button" class="w-full min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-md">Close</button>
+      </div>
+    </div>
+
+    <!-- Suspend / Reactivate Confirmation Popup -->
+    <div id="au-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="au-modal-title" class="fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-md bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_12px_32px_rgba(15,23,42,0.18)] flex flex-col gap-gutter-md">
+        <h2 id="au-modal-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Confirm account action</h2>
+        <p id="au-modal-desc" class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Are you sure you want to update this user?</p>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="au-modal-cancel" type="button" class="min-h-[44px] px-4 rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Cancel</button>
+          <button id="au-modal-confirm" type="button" class="min-h-[44px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface border-t border-light-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section pb-24 flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#about" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var search = document.getElementById('au-search');
+      var tbody = document.getElementById('au-tbody');
+      var tableWrap = document.getElementById('au-table-wrap');
+      var empty = document.getElementById('au-empty');
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        var vis = 0;
+        tbody.querySelectorAll('tr').forEach(function (r) {
+          var show = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+          r.hidden = !show;
+          if (show) vis++;
+        });
+        tableWrap.hidden = vis === 0;
+        empty.hidden = vis > 0;
+      });
+      var drawer = document.getElementById('au-drawer');
+      document.querySelectorAll('.au-detail-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('au-drawer-name').textContent = btn.getAttribute('data-name');
+          document.getElementById('au-drawer-email').textContent = btn.getAttribute('data-email');
+          document.getElementById('au-drawer-role').textContent = btn.getAttribute('data-role');
+          document.getElementById('au-drawer-links').textContent = btn.getAttribute('data-links');
+          document.getElementById('au-drawer-status').textContent = btn.getAttribute('data-status');
+          drawer.hidden = false;
+        });
+      });
+      document.getElementById('au-drawer-close').addEventListener('click', function () { drawer.hidden = true; });
+      document.getElementById('au-drawer-done').addEventListener('click', function () { drawer.hidden = true; });
+      var modal = document.getElementById('au-confirm-modal');
+      document.querySelectorAll('.au-status-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('au-modal-desc').textContent = 'Are you sure you want to ' + btn.getAttribute('data-action').toLowerCase() + ' ' + btn.getAttribute('data-user') + '?';
+          modal.hidden = false;
+        });
+      });
+      document.getElementById('au-modal-cancel').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('au-modal-confirm').addEventListener('click', function () { modal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

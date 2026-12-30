@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Settings - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#user-dashboard" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded-md bg-light-surface border border-light-border text-light-on-surface font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md">Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row gap-gutter-xl">
+      <aside aria-label="Admin navigation" class="w-full md:w-60 shrink-0">
+        <nav class="bg-light-surface border border-light-border rounded-lg p-3 flex flex-col gap-1 shadow-[0_4px_16px_rgba(15,23,42,0.06)]">
+          <a href="#admin-dashboard" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span data-design-text-token="label-md">Dashboard</span></a>
+          <a href="#admin-links" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span><span data-design-text-token="label-md">Links &amp; Reports</span></a>
+          <a href="#admin-users" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span><span data-design-text-token="label-md">Users</span></a>
+          <a href="#admin-tools" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span><span data-design-text-token="label-md">Tools</span></a>
+          <a href="#admin-settings" class="min-h-[44px] px-3 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span data-design-text-token="label-md">Settings</span></a>
+          <a href="#admin-messages" class="min-h-[44px] px-3 rounded-md text-light-muted hover:bg-light-surface-subtle font-label text-label-md flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span><span data-design-text-token="label-md">Messages</span></a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Platform Settings</h1>
+          <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Configure rate limits, AI quotas, upload caps, blocked domains, and site-wide announcements.</p>
+        </div>
+
+        <!-- Success & Validation Banners -->
+        <div id="as-success" hidden class="bg-cat-image-tint border border-light-border rounded-lg p-gutter-md flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+            <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Settings saved successfully.</p>
+          </div>
+          <button id="as-success-close" type="button" aria-label="Dismiss" class="w-9 h-9 flex items-center justify-center text-light-muted"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span></button>
+        </div>
+        <div id="as-error" hidden class="bg-cat-pdf-tint border border-light-border rounded-lg p-gutter-md flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-error shrink-0"></span>
+          <p id="as-error-text" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Please enter valid positive numbers for all rate and upload limits.</p>
+        </div>
+
+        <form id="as-form" novalidate class="flex flex-col gap-gutter-lg">
+          <!-- Quotas & Limits -->
+          <section class="bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="as-rate-limit" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">API Rate Limit (req/min)</label>
+              <input id="as-rate-limit" type="number" min="1" value="60" class="w-full h-11 px-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="as-ai-limit" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">AI Daily Limit (per user)</label>
+              <input id="as-ai-limit" type="number" min="1" value="25" class="w-full h-11 px-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="as-max-upload" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Max Upload Size (MB)</label>
+              <input id="as-max-upload" type="number" min="1" value="50" class="w-full h-11 px-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+          </section>
+
+          <!-- Blocked Domains -->
+          <section class="bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Blocked Domains</h2>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <input id="as-domain-input" type="text" aria-label="Add blocked domain" placeholder="e.g. spam-site.example" class="flex-1 min-w-0 h-11 px-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <button id="as-domain-add" type="button" class="min-h-[44px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0" data-design-text-token="label-md">Add domain</button>
+            </div>
+            <ul id="as-domain-list" class="flex flex-wrap gap-2">
+              <li class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-subtle border border-light-border font-label text-label-sm text-light-on-surface">
+                <span data-design-text-token="label-sm">claim-prize.example</span>
+                <button type="button" aria-label="Remove claim-prize.example" class="as-remove-domain text-light-muted hover:text-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>
+              </li>
+              <li class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-subtle border border-light-border font-label text-label-sm text-light-on-surface">
+                <span data-design-text-token="label-sm">files-mirror.example</span>
+                <button type="button" aria-label="Remove files-mirror.example" class="as-remove-domain text-light-muted hover:text-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Announcement Banner -->
+          <section class="bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm">
+            <label for="as-banner" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Announcement Banner</label>
+            <input id="as-banner" type="text" value="Scheduled maintenance on Sunday 02:00 UTC (no downtime expected)." class="w-full h-11 px-3 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </section>
+
+          <div class="flex justify-end">
+            <button type="submit" class="min-h-[44px] px-6 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-lg">Save Settings</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <footer class="bg-light-surface border-t border-light-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section pb-24 flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#about" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var list = document.getElementById('as-domain-list');
+      var input = document.getElementById('as-domain-input');
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('.as-remove-domain');
+        if (btn) btn.closest('li').remove();
+      });
+      document.getElementById('as-domain-add').addEventListener('click', function () {
+        var val = input.value.trim();
+        if (!val) return;
+        var li = document.createElement('li');
+        li.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-subtle border border-light-border font-label text-label-sm text-light-on-surface';
+        li.innerHTML = '<span data-design-text-token="label-sm">' + val.replace(/</g, '&lt;') + '</span><button type="button" aria-label="Remove ' + val.replace(/"/g, '') + '" class="as-remove-domain text-light-muted hover:text-error"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+        list.appendChild(li);
+        input.value = '';
+      });
+      document.getElementById('as-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = Number(document.getElementById('as-rate-limit').value);
+        var a = Number(document.getElementById('as-ai-limit').value);
+        var u = Number(document.getElementById('as-max-upload').value);
+        var err = document.getElementById('as-error');
+        var ok = document.getElementById('as-success');
+        if (!(r > 0 && a > 0 && u > 0)) {
+          err.hidden = false;
+          ok.hidden = true;
+        } else {
+          err.hidden = true;
+          ok.hidden = false;
+        }
+      });
+      document.getElementById('as-success-close').addEventListener('click', function () {
+        document.getElementById('as-success').hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

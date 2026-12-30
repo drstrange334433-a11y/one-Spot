@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Page - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span></span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+          <nav aria-label="Main navigation" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#all-tools" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">All Tools</a>
+            <a href="#categories" class="font-label text-label-md text-light-muted hover:text-light-primary whitespace-nowrap" data-design-text-token="label-md">Categories</a>
+          </nav>
+        </div>
+        <div class="flex-1 max-w-md">
+          <form role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-muted pointer-events-none text-title-lg" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-4 rounded-md bg-light-surface-subtle border border-light-border font-body text-body-sm text-light-on-surface placeholder:text-light-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </form>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface border border-light-border text-light-muted"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span></button>
+          <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Log in</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-border pb-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-background" data-design-text-token="headline-lg">Legal &amp; Privacy</h1>
+          <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Last updated: December 29, 2026</p>
+        </div>
+        <div role="tablist" aria-label="Legal documents" class="flex items-center gap-2">
+          <button id="tab-privacy" type="button" role="tab" aria-selected="true" class="min-h-[44px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-md">Privacy Policy</button>
+          <button id="tab-terms" type="button" role="tab" aria-selected="false" class="min-h-[44px] px-5 rounded-md bg-light-surface border border-light-border text-light-muted font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-design-text-token="label-md">Terms of Use</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-xl items-start">
+        <!-- Table of Contents -->
+        <aside aria-label="Table of contents" class="bg-light-surface border border-light-border rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] sticky top-24">
+          <h2 class="font-title text-title-md text-light-on-surface mb-3" data-design-text-token="title-md">Contents</h2>
+          <nav class="flex flex-col gap-2">
+            <a href="#sec-data" class="font-body text-body-sm text-light-primary hover:underline" data-design-text-token="body-sm">1. Data we collect</a>
+            <a href="#sec-browser" class="font-body text-body-sm text-light-muted hover:text-light-primary" data-design-text-token="body-sm">2. Files processed in browser</a>
+            <a href="#sec-ai" class="font-body text-body-sm text-light-muted hover:text-light-primary" data-design-text-token="body-sm">3. AI tools &amp; text processing</a>
+            <a href="#sec-links" class="font-body text-body-sm text-light-muted hover:text-light-primary" data-design-text-token="body-sm">4. Short links &amp; analytics</a>
+            <a href="#sec-delete" class="font-body text-body-sm text-light-muted hover:text-light-primary" data-design-text-token="body-sm">5. Account deletion</a>
+            <a href="#sec-contact" class="font-body text-body-sm text-light-muted hover:text-light-primary" data-design-text-token="body-sm">6. Contact</a>
+          </nav>
+        </aside>
+
+        <!-- Privacy Policy Content -->
+        <article id="panel-privacy" class="lg:col-span-3 bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+          <section id="sec-data" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Data we collect</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">You can use most OneSpot Tools utilities without creating an account. If you register, we store your email address, display name, and saved preferences.</p>
+          </section>
+          <section id="sec-browser" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Files processed in browser</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">PDF, image, and text tools run locally inside your web browser whenever possible. Your files stay on your device and are never uploaded to our servers for those tools.</p>
+          </section>
+          <section id="sec-ai" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. AI tools &amp; text processing</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">When you use AI Summarizer, AI Rewriter, or the AI Assistant, the text you submit is sent securely to our AI service provider to generate a response and is not used to train public models.</p>
+          </section>
+          <section id="sec-links" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">4. Short links &amp; analytics</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Short links created on onespot.example record aggregate click counts, referrer domains, device types, and country-level statistics without storing personal IP profiles.</p>
+          </section>
+          <section id="sec-delete" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">5. Account deletion</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">You may permanently delete your account and associated short links at any time from Account Settings or by contacting support.</p>
+          </section>
+          <section id="sec-contact" class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">6. Contact</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Questions about privacy or data requests? Email us at support@onespot.example or use the Contact page.</p>
+          </section>
+        </article>
+
+        <!-- Terms of Use Content -->
+        <article id="panel-terms" hidden class="lg:col-span-3 bg-light-surface border border-light-border rounded-lg p-gutter-xl shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+          <section class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Acceptable Use</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">You agree not to use OneSpot Tools or onespot.example short links for phishing, malware distribution, spam, or unlawful content.</p>
+          </section>
+          <section class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Service Availability</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Tools are provided as-is. We reserve the right to disable abusive links or suspend accounts that violate these terms.</p>
+          </section>
+          <section class="flex flex-col gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Contact</h2>
+            <p class="font-body text-body-md text-light-muted" data-design-text-token="body-md">Reach our legal and trust team at legal@example.com.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface border-t border-light-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section pb-24 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#about" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">About</a>
+            <a href="#contact" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Contact</a>
+            <a href="#privacy" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Privacy</a>
+            <a href="#terms" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Terms</a>
+            <a href="#report-abuse" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Report Abuse</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary hover:bg-light-primary-hover text-light-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">AI Assistant</span>
+      </button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tPriv = document.getElementById('tab-privacy');
+      var tTerms = document.getElementById('tab-terms');
+      var pPriv = document.getElementById('panel-privacy');
+      var pTerms = document.getElementById('panel-terms');
+      tPriv.addEventListener('click', function () {
+        pPriv.hidden = false; pTerms.hidden = true;
+        tPriv.className = 'min-h-[44px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md';
+        tTerms.className = 'min-h-[44px] px-5 rounded-md bg-light-surface border border-light-border text-light-muted font-label text-label-md';
+      });
+      tTerms.addEventListener('click', function () {
+        pPriv.hidden = true; pTerms.hidden = false;
+        tTerms.className = 'min-h-[44px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md';
+        tPriv.className = 'min-h-[44px] px-5 rounded-md bg-light-surface border border-light-border text-light-muted font-label text-label-md';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Shortener - Mobile — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span>
+          </span>
+          <span class="font-title text-title-md whitespace-nowrap" data-design-text-token="title-md">OneSpot Tools</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mobile-search-btn" type="button" aria-label="Search tools" aria-expanded="false" aria-controls="mobile-search-panel" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle text-light-muted dark:text-dark-muted border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle text-light-muted dark:text-dark-muted border border-light-border dark:border-dark-border">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-search-panel" hidden class="px-page-margin-mobile pb-gutter-md border-t border-light-border dark:border-dark-border pt-gutter-sm">
+        <form role="search" class="relative flex items-center w-full">
+          <span class="material-symbols-outlined absolute left-3.5 text-light-muted pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-gutter-md rounded-md bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+        </form>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-light-on-background/40">
+      <div class="w-72 bg-light-surface dark:bg-dark-surface h-full min-h-[884px] p-gutter-lg flex flex-col justify-between border-l border-light-border dark:border-dark-border" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Menu</span>
+            <button id="mobile-drawer-close" type="button" aria-label="Close menu" class="inline-flex items-center justify-center w-11 h-11 rounded-md border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+            <a href="#all-tools" class="px-3 py-2.5 rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">All Tools</a>
+            <a href="#cat-links" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">Links</a>
+            <a href="#cat-pdf" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">PDF</a>
+            <a href="#cat-image" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">Image</a>
+            <a href="#cat-text" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">Text</a>
+            <a href="#cat-utilities" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">Utilities</a>
+            <a href="#cat-ai" class="px-3 py-2.5 rounded-md font-body text-body-md text-light-muted" data-design-text-token="body-md">AI</a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-border dark:border-dark-border">
+          <button id="mobile-theme-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md rounded-md border border-light-border font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-md">Toggle theme</span>
+          </button>
+          <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Log in</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <section class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">link</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-lg-mobile">Link Shortener</h1>
+            <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Turn long URLs into clean, shareable short links.</p>
+          </div>
+        </section>
+
+        <section aria-label="Shorten a link" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-md">
+          <form id="mobile-shorten-form" novalidate class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="m-long-url" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Long URL <span class="text-error">*</span></label>
+              <input id="m-long-url" type="url" required placeholder="https://example.com/long-page" value="https://docs.onespot.example/guides/annual-report-2026" class="w-full h-12 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <p id="m-url-error" hidden class="font-body text-body-sm text-error flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                <span>Enter a valid URL starting with http:// or https://.</span>
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="m-alias" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Custom alias (optional)</label>
+              <input id="m-alias" type="text" placeholder="e.g. launch-2026" class="w-full h-12 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="m-expiry" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Expiry date</label>
+                <input id="m-expiry" type="date" class="w-full h-12 px-3 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="m-password" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Password</label>
+                <input id="m-password" type="password" placeholder="Optional" class="w-full h-12 px-3 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div class="rounded-md bg-light-primary-container dark:bg-dark-primary-container p-gutter-sm flex items-start gap-gutter-xs text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Custom alias, expiry, password, and click analytics need a free account.</p>
+            </div>
+
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm w-full min-h-[44px] px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Shorten</span>
+            </button>
+
+            <button id="m-demo-error" type="button" class="font-label text-label-sm text-light-muted underline text-center" data-design-text-token="label-sm">Preview validation error</button>
+          </form>
+        </section>
+
+        <!-- How it works -->
+        <section aria-label="How it works" class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md-mobile text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md-mobile">How it works</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-cat-links-tint text-cat-links font-label text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">1</span>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Paste your long URL</h3>
+                <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Drop in any web or document link.</p>
+              </div>
+            </div>
+            <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-cat-links-tint text-cat-links font-label text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">2</span>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Customize if needed</h3>
+                <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Add alias, expiry, or password with a free account.</p>
+              </div>
+            </div>
+            <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-cat-links-tint text-cat-links font-label text-label-sm flex items-center justify-center shrink-0" data-design-text-token="label-sm">3</span>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Copy or download QR</h3>
+                <p class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Share your short link and QR code anywhere.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-page-margin-mobile py-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Categories</h3>
+          <a href="#cat-links" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Links</a>
+          <a href="#cat-pdf" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">PDF</a>
+          <a href="#cat-image" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Image</a>
+          <a href="#cat-text" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Text</a>
+          <a href="#cat-utilities" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Utilities</a>
+          <a href="#cat-ai" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">AI</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Info &amp; Safety</h3>
+          <a href="#about" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Contact</a>
+          <a href="#privacy" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Terms</a>
+          <a href="#report-abuse" class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">Report Abuse</a>
+        </div>
+      </div>
+      <p class="font-body text-body-sm text-light-muted pt-gutter-md border-t border-light-border dark:border-dark-border" data-design-text-token="body-sm">© 2026 OneSpot Tools</p>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-4 right-4 z-40">
+      <button type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchBtn = document.getElementById('mobile-search-btn');
+      var searchPanel = document.getElementById('mobile-search-panel');
+      if (searchBtn && searchPanel) {
+        searchBtn.addEventListener('click', function () {
+          var expanded = searchBtn.getAttribute('aria-expanded') === 'true';
+          searchBtn.setAttribute('aria-expanded', String(!expanded));
+          searchPanel.hidden = expanded;
+        });
+      }
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-drawer');
+      var closeBtn = document.getElementById('mobile-drawer-close');
+      if (menuBtn && drawer && closeBtn) {
+        menuBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      }
+      var themeBtn = document.getElementById('mobile-theme-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () { document.documentElement.classList.toggle('dark'); });
+      }
+      var demoBtn = document.getElementById('m-demo-error');
+      var err = document.getElementById('m-url-error');
+      var input = document.getElementById('m-long-url');
+      if (demoBtn && err && input) {
+        demoBtn.addEventListener('click', function () {
+          var showing = !err.hidden;
+          err.hidden = showing;
+          input.classList.toggle('border-error', !showing);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

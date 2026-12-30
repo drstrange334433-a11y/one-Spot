@@ -1,0 +1,6 @@
+{
+  "name": "OneSpot Tools",
+  "description": "One clean place for everyday links, PDF, image, text, utility, and AI tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

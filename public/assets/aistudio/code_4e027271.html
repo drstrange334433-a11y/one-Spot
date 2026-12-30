@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Desktop — OneSpot Tools</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#06B6D4',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'cat-links': '#4F46E5',
+        'cat-links-tint': '#EEF2FF',
+        'cat-pdf': '#DC2626',
+        'cat-pdf-tint': '#FEF2F2',
+        'cat-image': '#16A34A',
+        'cat-image-tint': '#F0FDF4',
+        'cat-text': '#D97706',
+        'cat-text-tint': '#FFFBEB',
+        'cat-utilities': '#0891B2',
+        'cat-utilities-tint': '#ECFEFF',
+        'cat-ai': '#7C3AED',
+        'cat-ai-tint': '#F5F3FF',
+        'light-primary': '#4F46E5',
+        'light-primary-hover': '#4338CA',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1D00A5',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-muted': '#475569',
+        'light-border': '#E2E8F0',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#8582FF',
+        'dark-primary-hover': '#A4A1FF',
+        'dark-on-primary': '#0F0069',
+        'dark-primary-container': '#1D00A5',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EEF0FF',
+        'dark-surface': '#131B2E',
+        'dark-on-surface': '#EEF0FF',
+        'dark-surface-subtle': '#1E293B',
+        'dark-muted': '#A3ABC4',
+        'dark-border': '#283044',
+        'dark-outline': '#6F778E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <!-- Logo + Primary Nav -->
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl min-w-0">
+          <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+            <span class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">widgets</span>
+            </span>
+            <span class="font-title text-title-lg whitespace-nowrap" data-design-text-token="title-lg">OneSpot Tools</span>
+          </a>
+
+          <nav aria-label="Main navigation" class="flex items-center gap-gutter-md md:gap-gutter-lg">
+            <a href="#all-tools" class="font-label text-label-md text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">All Tools</a>
+
+            <div class="relative">
+              <button id="categories-menu-btn" type="button" aria-expanded="false" aria-controls="categories-dropdown" class="inline-flex items-center gap-1 font-label text-label-md text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+                <span data-design-text-token="label-md">Categories</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="categories-dropdown" hidden class="absolute left-0 mt-2 w-60 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg shadow-[0_4px_16px_rgba(15,23,42,0.08)] p-gutter-sm grid grid-cols-1 gap-gutter-xs z-40">
+                <a href="#cat-links" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-links-tint text-cat-links flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">link</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Links</span>
+                </a>
+                <a href="#cat-pdf" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-pdf-tint text-cat-pdf flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">picture_as_pdf</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">PDF</span>
+                </a>
+                <a href="#cat-image" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-image-tint text-cat-image flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">image</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Image</span>
+                </a>
+                <a href="#cat-text" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-text-tint text-cat-text flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">text_fields</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Text</span>
+                </a>
+                <a href="#cat-utilities" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-utilities-tint text-cat-utilities flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">calculate</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Utilities</span>
+                </a>
+                <a href="#cat-ai" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface">
+                  <span class="w-7 h-7 rounded-sm bg-cat-ai-tint text-cat-ai flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">AI</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Header Search -->
+        <div class="flex-1 max-w-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-muted dark:text-dark-muted pointer-events-none text-title-lg" aria-hidden="true">search</span>
+            <input id="header-search-input" type="search" aria-label="Search tools" placeholder="Search 20+ tools..." class="w-full h-11 pl-10 pr-gutter-md rounded-md bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted dark:placeholder:text-dark-muted font-body text-body-sm focus:bg-light-surface dark:focus:bg-dark-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <button type="submit" aria-label="Submit search" class="sr-only">Search</button>
+          </form>
+        </div>
+
+        <!-- Theme Toggle & Log in -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface border border-light-border dark:border-dark-border transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#sign-in" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap">
+            <span data-design-text-token="label-md">Log in</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="py-section-lg border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-3xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <h1 class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background text-balance" data-design-text-token="headline-lg">
+            What do you want to do today?
+          </h1>
+          <p class="font-body text-body-lg text-light-muted dark:text-dark-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Free, fast everyday tools for links, PDFs, images, text, and quick calculations — right in your browser.
+          </p>
+
+          <!-- Hero Search Bar -->
+          <div class="w-full max-w-2xl">
+            <!-- COMPONENT: searchbar-with-suggestions -->
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="flex items-center w-full bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border rounded-lg p-1.5 shadow-[0_4px_16px_rgba(15,23,42,0.06)] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:ring-2 focus-within:ring-light-primary/20">
+              <span class="material-symbols-outlined pl-3 pr-2 text-light-muted dark:text-dark-muted pointer-events-none" aria-hidden="true">search</span>
+              <input id="hero-search-input" type="search" aria-label="Search all tools" placeholder="Search tools like &#39;compress PDF&#39;, &#39;QR code&#39;, or &#39;word counter&#39;..." class="flex-1 h-12 bg-transparent border-0 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted dark:placeholder:text-dark-muted font-body text-body-md focus:ring-0 focus:outline-none">
+              <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Search</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Suggestion Chips -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-muted dark:text-dark-muted" data-design-text-token="label-sm">Try:</span>
+            <!-- COMPONENT: chip-with-icon -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface hover:text-light-on-primary-container dark:hover:text-dark-on-primary-container border border-light-border dark:border-dark-border font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-cat-links" aria-hidden="true">link</span>
+              <span data-design-text-token="label-md">Shorten a link</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface hover:text-light-on-primary-container dark:hover:text-dark-on-primary-container border border-light-border dark:border-dark-border font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-cat-pdf" aria-hidden="true">compress</span>
+              <span data-design-text-token="label-md">Compress PDF</span>
+            </button>
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface hover:text-light-on-primary-container dark:hover:text-dark-on-primary-container border border-light-border dark:border-dark-border font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-cat-image" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="label-md">Remove background</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-section-lg">
+
+        <!-- 6 Colored Category Cards -->
+        <section aria-labelledby="categories-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 id="categories-heading" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Browse by category</h2>
+            <a href="#all-tools" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">View all tools</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+            <a href="#cat-links" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">link</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Links</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Short URLs, QR &amp; WhatsApp</p>
+              </div>
+            </a>
+
+            <a href="#cat-pdf" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Merge, split &amp; compress</p>
+              </div>
+            </a>
+
+            <a href="#cat-image" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">image</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Image</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Cutout, passport &amp; resize</p>
+              </div>
+            </a>
+
+            <a href="#cat-text" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">text_fields</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Text</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Word count, case &amp; JSON</p>
+              </div>
+            </a>
+
+            <a href="#cat-utilities" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Utilities</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Units, passwords &amp; BMI</p>
+              </div>
+            </a>
+
+            <a href="#cat-ai" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col items-start gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-11 h-11 rounded-md bg-cat-ai-tint text-cat-ai flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AI</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Summarize &amp; translate</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Recently Used Row -->
+        <section aria-labelledby="recent-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="recent-heading" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Recently used</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <a href="#compress-pdf" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-9 h-9 rounded-sm bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">compress</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Compress PDF</span>
+              </div>
+              <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#link-shortener" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-9 h-9 rounded-sm bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">link</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Link Shortener</span>
+              </div>
+              <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#word-counter" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-9 h-9 rounded-sm bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_numbered</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Word Counter</span>
+              </div>
+              <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#qr-generator" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-9 h-9 rounded-sm bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+                </span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">QR Code Generator</span>
+              </div>
+              <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Popular Tools Grid (12 tools) -->
+        <section aria-labelledby="popular-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 id="popular-heading" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">Popular tools</h2>
+            <a href="#all-tools" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Browse all 36+ tools</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- 1 -->
+            <a href="#link-shortener" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">link</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Link Shortener</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Turn long URLs into clean, shareable short links.</p>
+              </div>
+            </a>
+
+            <!-- 2 -->
+            <a href="#compress-pdf" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">compress</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Compress PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Shrink PDF file size for email and job portals.</p>
+              </div>
+            </a>
+
+            <!-- 3 -->
+            <a href="#merge-pdf" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-pdf-tint text-cat-pdf flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">merge_type</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Merge PDF</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Combine multiple PDF documents in one click.</p>
+              </div>
+            </a>
+
+            <!-- 4 -->
+            <a href="#background-remover" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Background Remover</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Cut out photo backgrounds cleanly with AI.</p>
+              </div>
+            </a>
+
+            <!-- 5 -->
+            <a href="#qr-generator" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">QR Code Generator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Create custom QR codes for URLs, WiFi, and menus.</p>
+              </div>
+            </a>
+
+            <!-- 6 -->
+            <a href="#passport-photo" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Passport Photo Maker</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Crop and format printable ID and visa photos.</p>
+              </div>
+            </a>
+
+            <!-- 7 -->
+            <a href="#word-counter" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-text-tint text-cat-text flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Word Counter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Count words, characters, and reading time live.</p>
+              </div>
+            </a>
+
+            <!-- 8 -->
+            <a href="#unit-converter" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Unit Converter</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Convert length, weight, temperature, and area.</p>
+              </div>
+            </a>
+
+            <!-- 9 -->
+            <a href="#password-generator" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">password</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Password Generator</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Generate strong, random passwords locally.</p>
+              </div>
+            </a>
+
+            <!-- 10 -->
+            <a href="#ai-summarizer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-ai-tint text-cat-ai flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AI Summarizer</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Condense long articles and notes into bullet points.</p>
+              </div>
+            </a>
+
+            <!-- 11 -->
+            <a href="#whatsapp-link" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">WhatsApp Link</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Message any number without saving it to contacts.</p>
+              </div>
+            </a>
+
+            <!-- 12 -->
+            <a href="#image-to-url" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span>
+                </div>
+                <span class="material-symbols-outlined text-light-muted dark:text-dark-muted group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Image to URL</h3>
+                <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">Upload an image and get a direct shareable link.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3 Trust Points -->
+        <section aria-label="Why OneSpot Tools" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-cat-links-tint text-cat-links flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Free everyday tools</h3>
+            </header>
+            <p class="font-body text-body-sm text-light-muted dark:text-dark-muted text-pretty" data-design-text-token="body-sm">Use every link, PDF, image, text, and converter tool free without paywalls or watermarks.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-cat-utilities-tint text-cat-utilities flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">no_accounts</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">No login needed</h3>
+            </header>
+            <p class="font-body text-body-sm text-light-muted dark:text-dark-muted text-pretty" data-design-text-token="body-sm">Jump straight into any tool. Create an optional free account only if you want to save history or link stats.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-lg shadow-[0_4px_16px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-cat-image-tint text-cat-image flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Most files stay on your device</h3>
+            </header>
+            <p class="font-body text-body-sm text-light-muted dark:text-dark-muted text-pretty" data-design-text-token="body-sm">PDF and image processing happens locally inside your browser so private files never leave your computer.</p>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section pb-24 flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+          <div class="col-span-2 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">widgets</span>
+              </span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">OneSpot Tools</span>
+            </div>
+            <p class="font-body text-body-sm text-light-muted dark:text-dark-muted max-w-sm" data-design-text-token="body-sm">
+              One clean place for everyday links, PDF, image, text, utility, and AI tools.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Categories</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#cat-links" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Links</a></li>
+              <li><a href="#cat-pdf" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">PDF</a></li>
+              <li><a href="#cat-image" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Image</a></li>
+              <li><a href="#cat-text" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Text</a></li>
+              <li><a href="#cat-utilities" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Utilities</a></li>
+              <li><a href="#cat-ai" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">AI</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Company &amp; Safety</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#about" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">About</a></li>
+              <li><a href="#contact" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Contact</a></li>
+              <li><a href="#privacy" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Privacy</a></li>
+              <li><a href="#terms" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Terms</a></li>
+              <li><a href="#report-abuse" class="font-body text-body-sm text-light-muted dark:text-dark-muted hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="body-sm">Report Abuse</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-border dark:border-dark-border flex items-center justify-between">
+          <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">© 2026 OneSpot Tools. All rights reserved.</p>
+          <p class="font-body text-body-sm text-light-muted dark:text-dark-muted" data-design-text-token="body-sm">English (LTR)</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Open AI Assistant" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover text-light-on-primary dark:text-dark-on-primary shadow-[0_8px_24px_rgba(79,70,229,0.28)] font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">AI Assistant</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var catBtn = document.getElementById('categories-menu-btn');
+      var catMenu = document.getElementById('categories-dropdown');
+      if (catBtn && catMenu) {
+        catBtn.addEventListener('click', function () {
+          var expanded = catBtn.getAttribute('aria-expanded') === 'true';
+          catBtn.setAttribute('aria-expanded', String(!expanded));
+          catMenu.hidden = expanded;
+        });
+        document.addEventListener('click', function (e) {
+          if (!catBtn.contains(e.target) && !catMenu.contains(e.target)) {
+            catBtn.setAttribute('aria-expanded', 'false');
+            catMenu.hidden = true;
+          }
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
