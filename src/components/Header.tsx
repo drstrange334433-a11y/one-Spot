@@ -53,7 +53,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link to="/" className="flex shrink-0 items-center gap-2.5">
-            <img src="/icon.svg" alt="" className="h-10 w-10 shrink-0 drop-shadow-sm" />
+            <img src="/icon.svg" alt="" className="header-brand-mark h-10 w-10 shrink-0 object-contain" />
             <span className="text-[17px] font-bold tracking-tight text-ink dark:text-ink-dark">
               OneSpot Tools
             </span>
