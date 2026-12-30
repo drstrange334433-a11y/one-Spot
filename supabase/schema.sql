@@ -208,3 +208,113 @@ insert into public.tools (slug, name, category) values
   ('ai-translator', 'AI Translator', 'ai'),
   ('grammar-fix', 'Grammar Fix', 'ai')
 on conflict (slug) do nothing;
+
+
+-- Production hardening: protect profile roles and keep short-link passwords private.
+drop policy if exists "Users update own profile" on public.profiles;
+drop policy if exists profiles_select_own_or_admin on public.profiles;
+drop policy if exists profiles_update_own_name on public.profiles;
+create policy profiles_select_own_or_admin on public.profiles for select to authenticated
+using ((select auth.uid())=id or public.is_admin((select auth.uid())));
+create policy profiles_update_own_name on public.profiles for update to authenticated
+using ((select auth.uid())=id or public.is_admin((select auth.uid())))
+with check ((select auth.uid())=id or public.is_admin((select auth.uid())));
+revoke update on public.profiles from authenticated;
+grant update(full_name,updated_at) on public.profiles to authenticated;
+create unique index if not exists short_links_code_ci_unique on public.short_links(lower(code));
+
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare assigned_role text := 'user';
+begin
+ perform pg_advisory_xact_lock(hashtext('onespot_first_admin'));
+ if not exists(select 1 from public.profiles) then assigned_role := 'admin'; end if;
+ insert into public.profiles(id,email,full_name,role)
+ values(new.id,coalesce(new.email,''),coalesce(new.raw_user_meta_data->>'full_name',''),assigned_role)
+ on conflict(id) do update set email=excluded.email;
+ return new;
+end; $$;
+revoke all on function public.handle_new_user() from public,anon,authenticated;
+drop trigger if exists on_auth_user_created_onespot on auth.users;
+create trigger on_auth_user_created_onespot after insert on auth.users
+for each row execute function public.handle_new_user();
+
+create or replace function public.create_short_link(p_code text,p_target_url text,p_user_id uuid,p_password text default null,p_expires_at timestamptz default null)
+returns public.short_links language plpgsql security definer set search_path=''
+as $$ declare l public.short_links%rowtype; begin
+ if p_user_id is not null and p_user_id is distinct from auth.uid() then raise exception 'invalid_owner' using errcode='42501'; end if;
+ insert into public.short_links(code,target_url,user_id,password_hash,password_salt,expires_at)
+ values(p_code,p_target_url,p_user_id,case when coalesce(p_password,'')='' then null else extensions.crypt(p_password,extensions.gen_salt('bf',12)) end,null,p_expires_at)
+ returning * into l; return l;
+end; $$;
+drop function if exists public.resolve_short_link(text,text,text,text);
+create function public.resolve_short_link(p_code text,p_country text default 'Unknown',p_referrer text default 'Direct',p_device text default 'Desktop')
+returns table(status text,target_url text,link_id uuid,password_required boolean)
+language plpgsql security definer set search_path=''
+as $$ declare l public.short_links%rowtype; begin
+ select * into l from public.short_links where lower(code)=lower(trim(p_code)) limit 1;
+ if not found then return query select 'not_found',null::text,null::uuid,false; return; end if;
+ if l.is_disabled then return query select 'disabled',null::text,l.id,false; return; end if;
+ if l.expires_at is not null and l.expires_at<=now() then return query select 'expired',null::text,l.id,false; return; end if;
+ return query select 'ok',l.target_url,l.id,(l.password_hash is not null);
+end; $$;
+create or replace function public.verify_short_link_password(p_link_id uuid,p_password text)
+returns boolean language sql stable security definer set search_path=''
+as $$ select exists(select 1 from public.short_links l where l.id=p_link_id and l.password_hash is not null and extensions.crypt(p_password,l.password_hash)=l.password_hash and not l.is_disabled and (l.expires_at is null or l.expires_at>now())); $$;
+create or replace function public.record_short_link_click(p_link_id uuid,p_country text default 'Unknown',p_referrer text default 'Direct',p_device text default 'Desktop')
+returns void language plpgsql security definer set search_path=''
+as $$ begin
+ update public.short_links set click_count=click_count+1 where id=p_link_id and not is_disabled and (expires_at is null or expires_at>now());
+ if found then insert into public.link_clicks(link_id,country,referrer,device) values(p_link_id,left(coalesce(p_country,'Unknown'),80),left(coalesce(p_referrer,'Direct'),255),left(coalesce(p_device,'Desktop'),40)); end if;
+end; $$;
+create or replace function public.get_usage_count(p_scope text,p_actor_hash text)
+returns integer language sql stable security definer set search_path=''
+as $$ select coalesce((select count from public.usage_buckets where scope=p_scope and actor_hash=p_actor_hash and day=current_date),0); $$;
+create or replace function public.increment_usage(p_scope text,p_actor_hash text)
+returns integer language plpgsql security definer set search_path=''
+as $$ declare n integer; begin
+ insert into public.usage_buckets(scope,actor_hash,day,count) values(p_scope,p_actor_hash,current_date,1)
+ on conflict(scope,actor_hash,day) do update set count=public.usage_buckets.count+1 returning count into n; return n;
+end; $$;
+create or replace function public.increment_tool_run(p_slug text)
+returns void language sql security definer set search_path=''
+as $$ update public.tools set run_count=run_count+1,updated_at=now() where slug=p_slug; $$;
+create or replace function public.has_any_admin()
+returns boolean language sql stable security definer set search_path=''
+as $$ select exists(select 1 from public.profiles where role='admin' and not is_disabled); $$;
+create or replace function public.admin_update_profile(p_id uuid,p_role text,p_is_disabled boolean)
+returns setof public.profiles language plpgsql security definer set search_path=''
+as $$ begin
+ if auth.uid() is null or not public.is_admin(auth.uid()) then raise exception 'admin_required' using errcode='42501'; end if;
+ return query update public.profiles set role=coalesce(p_role,role),is_disabled=coalesce(p_is_disabled,is_disabled),updated_at=now() where id=p_id and id<>auth.uid() returning *;
+end; $$;
+create or replace function public.admin_ai_calls_today()
+returns bigint language plpgsql stable security definer set search_path=''
+as $$ begin
+ if auth.uid() is null or not public.is_admin(auth.uid()) then raise exception 'admin_required' using errcode='42501'; end if;
+ return (select coalesce(sum(count),0) from public.usage_buckets where scope='ai' and day=current_date);
+end; $$;
+create or replace function public.get_public_image_info(p_id uuid)
+returns table(storage_path text,mime_type text,expires_at timestamptz)
+language sql stable security definer set search_path=''
+as $$ select h.storage_path,h.mime_type,h.expires_at from public.hosted_images h where h.id=p_id and h.expires_at>now() limit 1; $$;
+create or replace function public.delete_my_account()
+returns void language plpgsql security definer set search_path=''
+as $$ begin if auth.uid() is null then raise exception 'not_authenticated' using errcode='42501'; end if; delete from auth.users where id=auth.uid(); end; $$;
+revoke all on function public.is_admin(uuid) from public,anon;
+revoke all on function public.admin_ai_calls_today() from public,anon;
+revoke all on function public.admin_update_profile(uuid,text,boolean) from public,anon;
+revoke all on function public.delete_my_account() from public,anon;
+grant execute on function public.is_admin(uuid) to authenticated;
+grant execute on function public.admin_ai_calls_today() to authenticated;
+grant execute on function public.admin_update_profile(uuid,text,boolean) to authenticated;
+grant execute on function public.delete_my_account() to authenticated;
+grant execute on function public.create_short_link(text,text,uuid,text,timestamptz) to anon,authenticated;
+grant execute on function public.resolve_short_link(text,text,text,text) to anon,authenticated;
+grant execute on function public.verify_short_link_password(uuid,text) to anon,authenticated;
+grant execute on function public.record_short_link_click(uuid,text,text,text) to anon,authenticated;
+grant execute on function public.get_usage_count(text,text) to anon,authenticated;
+grant execute on function public.increment_usage(text,text) to anon,authenticated;
+grant execute on function public.increment_tool_run(text) to anon,authenticated;
+grant execute on function public.has_any_admin() to anon,authenticated;
+grant execute on function public.get_public_image_info(uuid) to anon,authenticated;
