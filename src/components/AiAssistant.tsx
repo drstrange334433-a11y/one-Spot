@@ -14,6 +14,21 @@ interface ChatMessage {
   isError?: boolean;
 }
 
+function localAssistantReply(message: string): { reply: string; toolSlug: string | null } {
+  const q = message.toLowerCase();
+  if (/^(hi|hello|hey|salam|assalam|aoa|good morning|good evening)[!. ]*$/.test(q)) return { reply: "Hello! 👋 Welcome to OneSpot Tools. Tell me what you want to create and I’ll guide you.", toolSlug: null };
+  const rules: Array<[RegExp, string, string]> = [
+    [/whatsapp|messenger|instagram|facebook|telegram|tiktok|social.*link/, "social-link-builder", "Open Social Link Builder, choose a platform, enter your username, and customize the short-link ending."],
+    [/short.*link|shorten|url short|custom alias/, "link-shortener", "Paste your long URL, choose a custom ending, and press Create Short Link."],
+    [/pdf.*(merge|combine)|combine.*pdf/, "merge-pdf", "Upload your PDF files and combine them into one document."],
+    [/qr code|make.*qr/, "qr-code", "Enter a URL or text and generate a QR code."],
+    [/json|api.*format/, "json-formatter", "Paste your JSON to format and validate it."],
+    [/password.*(generat|strong)/, "password-generator", "Choose the length and options to generate a secure password."]
+  ];
+  for (const [pattern, toolSlug, reply] of rules) if (pattern.test(q)) return { reply, toolSlug };
+  return { reply: "I can help you find a tool. Try asking for a short link, WhatsApp or Instagram link, QR code, PDF merge, JSON formatting, or password generation. Built-in help is available while AI is offline.", toolSlug: null };
+}
+
 const STARTER_PROMPTS = [
   'I need to combine three PDFs into one file.',
   'How do I make a WhatsApp chat link with a QR code?',
@@ -99,13 +114,15 @@ export function AiAssistant() {
         err instanceof Error
           ? err.message
           : 'The AI assistant is temporarily unavailable. Please try again.';
+      const local = localAssistantReply(prompt);
       setMessages((prev) => [
         ...prev,
         {
           id: Date.now() + 1,
           role: 'assistant',
-          text: msg,
-          isError: true,
+          text: local.reply + '\n\nAI service is temporarily unavailable; showing built-in help instead.',
+          toolSlug: local.toolSlug,
+          isError: false,
         },
       ]);
     } finally {
@@ -120,7 +137,7 @@ export function AiAssistant() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open AI Assistant"
-          className="fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-primary text-white shadow-[var(--shadow-fab)] hover:bg-primary-hover sm:bottom-5 sm:right-5 sm:w-auto sm:px-5 dark:bg-primary-dark dark:text-on-primary-dark dark:hover:bg-primary-hover-dark"
+          className="assistant-fab fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-primary text-white shadow-[var(--shadow-fab)] hover:bg-primary-hover sm:bottom-5 sm:right-5 sm:w-auto sm:px-5 dark:bg-primary-dark dark:text-on-primary-dark dark:hover:bg-primary-hover-dark"
         >
           <span className="material-symbols-outlined text-[22px]">auto_awesome</span>
           <span className="hidden text-sm font-semibold sm:inline">AI Assistant</span>
@@ -138,7 +155,7 @@ export function AiAssistant() {
             role="dialog"
             aria-modal="true"
             aria-label="AI Assistant"
-            className="animate-panel-slide flex h-full w-full flex-col bg-surface shadow-2xl sm:max-w-[400px] sm:border-l sm:border-line dark:bg-surface-dark dark:sm:border-line-dark"
+            className="assistant-panel animate-panel-slide flex h-full w-full flex-col bg-surface shadow-2xl sm:max-w-[400px] sm:border-l sm:border-line dark:bg-surface-dark dark:sm:border-line-dark"
           >
             <div className="flex items-center justify-between border-b border-line px-5 py-4 dark:border-line-dark">
               <div className="flex items-center gap-2.5">
@@ -258,7 +275,7 @@ export function AiAssistant() {
               })}
 
               {busy && (
-                <div className="flex items-center gap-2 rounded-2xl bg-surface-subtle px-4 py-3 text-sm text-muted dark:bg-surface-subtle-dark dark:text-muted-dark">
+                <div className="assistant-typing flex items-center gap-2 rounded-2xl bg-surface-subtle px-4 py-3 text-sm text-muted dark:bg-surface-subtle-dark dark:text-muted-dark">
                   <span className="material-symbols-outlined animate-spin text-[18px]">
                     progress_activity
                   </span>
