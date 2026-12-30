@@ -126,7 +126,7 @@ export function LinkShortenerPage() {
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted dark:text-muted-dark">Quick aliases:</span>
-              {['whatsapp', 'messenger', 'contact'].map((preset) => (
+              {['whatsapp', 'messenger', 'instagram', 'facebook', 'tiktok', 'youtube', 'telegram'].map((preset) => (
                 <button
                   key={preset}
                   type="button"
