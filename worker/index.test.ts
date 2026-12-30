@@ -147,3 +147,46 @@ test('link resolver returns the original destination and records a click', async
     restore();
   }
 });
+
+test('AI text API applies requested summary style and careful mode', async () => {
+  let prompt = '';
+  const aiEnv = {
+    ...env,
+    AI: {
+      run: async (_model: string, input: { messages: Array<{ role: string; content: string }> }) => {
+        prompt = input.messages[0].content;
+        return { response: 'A concise summary.' };
+      },
+    },
+  };
+  const restore = withFetch((path) => {
+    if (path === '/rest/v1/site_settings?select=key,value') {
+      return [{ key: 'ai_daily_limit_anon', value: 10 }];
+    }
+    if (path === '/rest/v1/rpc/get_usage_count') return 0;
+    if (path === '/rest/v1/rpc/increment_usage') return 1;
+    throw new Error('Unexpected Supabase request: ' + path);
+  });
+  try {
+    const response = await handle(
+      new Request('https://one-spot.pages.dev/api/ai/text', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          action: 'summarize',
+          text: 'A long article with important facts.',
+          highThinking: true,
+          options: { length: 'short' },
+        }),
+      }),
+      aiEnv,
+    );
+    const result = await response.json() as { output: string };
+    assert.equal(response.status, 200);
+    assert.equal(result.output, 'A concise summary.');
+    assert.match(prompt, /2–3 sentences/);
+    assert.match(prompt, /Take extra care/);
+  } finally {
+    restore();
+  }
+});
