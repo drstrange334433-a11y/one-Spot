@@ -117,13 +117,17 @@ export async function handle(r:Request,e:Env):Promise<Response>{
   if(p==='/api/tools/run'&&m==='POST'){await db(e,'/rest/v1/rpc/increment_tool_run',{method:'POST',body:JSON.stringify({p_slug:clean(b.slug,80)})}).catch(()=>null);return reply({ok:true})}
   if(p==='/api/ai/assistant'&&m==='POST'){
    const msg=clean(b.message,2000);if(!msg)return err(400,'empty_message','Enter a message.');
-   let quota:any=null;try{quota=await consumeAiQuota(e,r,t)}catch{/* Keep tool discovery available during quota-storage outages. */}
+   let quota:any=null;
+   try{quota=await consumeAiQuota(e,r,t)}catch(error:any){
+    if(error?.status===429)return err(429,'ai_quota_exceeded','Your daily AI limit has been reached. Please try again tomorrow.');
+   }
    const fallback=fallbackAssistant(msg);
    try{
-    const history=Array.isArray(b.history)?b.history.slice(-8).map((x:any)=>clean(x?.role,12)+': '+clean(x?.text,1200)).join('\\n'):'';
-    const prompt='Available tools (use exact slug): '+TOOLS.map(x=>x.name+' ('+x.slug+')').join(', ')+'.\\nRecent conversation:\\n'+history+'\\nCurrent user request: '+msg+'\\nReturn one JSON object only: {"reply":"helpful direct answer","tool_slug":"exact-slug-or-empty"}.';
+    const history=Array.isArray(b.history)?b.history.slice(-8).map((x:any)=>clean(x?.role,12)+': '+clean(x?.text,1200)).join(String.fromCharCode(10)):'';
+    const prompt='Available tools (use exact slug): '+TOOLS.map(x=>x.name+' ('+x.slug+')').join(', ')+'.'+String.fromCharCode(10)+'Recent conversation:'+String.fromCharCode(10)+history+String.fromCharCode(10)+'Current user request: '+msg+String.fromCharCode(10)+'Thinking preference: '+(b.highThinking?'careful, structured reasoning':'fast concise answer')+'.'+String.fromCharCode(10)+'Return one JSON object only: {"reply":"helpful direct answer","tool_slug":"exact-slug-or-empty"}.';
     const raw=await generateAI(e,'You are the OneSpot Tools assistant. Understand English, Urdu and Roman Urdu. Answer naturally and briefly. Recommend a tool only when relevant. Never invent tool slugs. Return valid JSON only.',prompt);
-    let v:any={};const match=raw.match(/\\{[\\s\\S]*\\}/);try{v=JSON.parse(match?match[0]:raw)}catch{}
+    let v:any={};const first=raw.indexOf('{'),last=raw.lastIndexOf('}');
+    try{v=JSON.parse(first>=0&&last>first?raw.slice(first,last+1):raw)}catch{}
     const slug=TOOLS.some(x=>x.slug===v.tool_slug)?v.tool_slug:null;
     const answer=clean(v.reply||raw,2000);if(!answer)throw new Error('AI response was empty.');
     return reply({reply:answer,toolSlug:slug,thinkingSummary:null,model:e.AI?'Cloudflare Workers AI':'Gemini',quota});
