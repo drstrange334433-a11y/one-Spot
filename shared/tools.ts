@@ -161,6 +161,19 @@ export const TOOLS: ToolMeta[] = [
     keywords: ['whatsapp', 'wa.me', 'chat', 'phone', 'message', 'click to chat'],
   },
 
+  {
+    slug: 'social-link-builder',
+    name: 'Social Link Builder',
+    shortDescription: 'Build and shorten branded Instagram, Messenger, Facebook, TikTok, YouTube, Telegram and LinkedIn links.',
+    description: 'Create a clean profile or chat URL for your social account, choose a memorable OneSpot alias, and shorten it in one flow.',
+    category: 'links',
+    route: '/tools/social-link-builder',
+    icon: 'share',
+    mode: 'local',
+    keywords: ['instagram', 'messenger', 'facebook', 'tiktok', 'youtube', 'telegram', 'linkedin', 'social', 'profile', 'short link'],
+    featured: true,
+  },
+
   // PDF (6)
   {
     slug: 'merge-pdf',
