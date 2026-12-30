@@ -37,7 +37,7 @@ export function ToolCard({ tool, showFavorite = true }: { tool: ToolMeta; showFa
   const isFav = favorites.includes(tool.slug);
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] hover:border-primary/40 dark:border-line-dark dark:bg-surface-dark dark:hover:border-primary-dark/50">
+    <div className="tool-card group relative flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] hover:border-primary/40 dark:border-line-dark dark:bg-surface-dark dark:hover:border-primary-dark/50">
       <div className="mb-4 flex items-start justify-between gap-3">
         <CategoryIconTile categorySlug={tool.category} icon={tool.icon} />
         <div className="flex items-center gap-1">
