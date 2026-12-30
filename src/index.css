@@ -261,3 +261,17 @@
   .link-builder-card, .link-preview { animation: none !important; }
   .link-preview, .alias-suggest-button, .create-link-button { transition: none !important; }
 }
+
+
+/* AI assistant interaction polish */
+@keyframes assistant-pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes assistant-message-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes assistant-orbit { to { transform: rotate(360deg); } }
+.assistant-fab { animation: assistant-pop 360ms cubic-bezier(.2,.8,.2,1) both; box-shadow: 0 12px 30px rgba(7,88,216,.28); transition: transform 180ms ease, box-shadow 180ms ease; }
+.assistant-fab:hover { transform: translateY(-3px) scale(1.035); box-shadow: 0 16px 36px rgba(7,88,216,.34); }
+.assistant-panel { transform-origin: right center; }
+.assistant-message { animation: assistant-message-in 220ms ease-out both; }
+.assistant-typing { border: 1px solid rgba(7,88,216,.12); }
+.assistant-typing .material-symbols-outlined { animation: assistant-orbit 1.2s linear infinite; }
+.assistant-panel input:focus { box-shadow: 0 0 0 3px rgba(7,88,216,.10); }
+@media (prefers-reduced-motion: reduce) { .assistant-fab, .assistant-message, .assistant-typing .material-symbols-outlined { animation: none !important; } .assistant-fab { transition: none !important; } }
