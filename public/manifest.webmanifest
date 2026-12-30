@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "OneSpot Tools",
+  "short_name": "OneSpot",
+  "description": "Beautiful everyday tools for links, PDF, images, text, utilities and AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fbff",
+  "theme_color": "#0758d8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "utilities",
+    "productivity"
+  ]
+}
