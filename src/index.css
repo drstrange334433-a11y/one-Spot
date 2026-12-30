@@ -232,3 +232,32 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Link builder: gentle motion, clear feedback, and reduced-motion support */
+@keyframes link-builder-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes link-preview-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(7, 88, 216, 0); }
+  50% { box-shadow: 0 8px 28px rgba(7, 88, 216, .09); }
+}
+@keyframes link-button-shine {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  55%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+.link-builder-card { animation: link-builder-arrive 420ms cubic-bezier(.2,.8,.2,1) both; }
+.link-preview { animation: link-preview-glow 4s ease-in-out infinite; transition: border-color 180ms ease, transform 180ms ease; }
+.link-preview:hover { transform: translateY(-1px); border-color: rgba(7, 88, 216, .42); }
+.alias-suggest-button { transition: background-color 160ms ease, transform 160ms ease; }
+.alias-suggest-button:hover { transform: translateY(-1px); }
+.create-link-button { position: relative; overflow: hidden; transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+.create-link-button::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); transform: translateX(-140%) skewX(-18deg); pointer-events: none; }
+.create-link-button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 88, 216, .22); }
+.create-link-button:not(:disabled):hover::after { animation: link-button-shine 700ms ease; }
+.create-link-button:active { transform: translateY(0) scale(.99); }
+@media (prefers-reduced-motion: reduce) {
+  .link-builder-card, .link-preview { animation: none !important; }
+  .link-preview, .alias-suggest-button, .create-link-button { transition: none !important; }
+}
